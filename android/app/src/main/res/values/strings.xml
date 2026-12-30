@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Makama Doğru</string>
+    <string name="title_activity_main">Makama Doğru</string>
+    <string name="package_name">com.mulkiyeakademi.kaymakamlik2026</string>
+    <string name="custom_url_scheme">com.mulkiyeakademi.kaymakamlik2026</string>
+</resources>
