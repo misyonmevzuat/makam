@@ -4157,9 +4157,9 @@ var AnalyticsPage = ({ savedResults, onClearHistory, onStartExam }) => {
 								durationMinutes: Math.max(10, Math.ceil(wrongQuestionIds.length * 1.5)),
 								showImmediateFeedback: true
 							}),
-							className: "inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+							className: "inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors max-w-full text-center cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
-								className: "w-4 h-4",
+								className: "w-4 h-4 shrink-0",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tüm Yanlışları Tekrar Çöz" })]
 						})]
@@ -5091,14 +5091,17 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 											}
 											onStartExam(nextExamConfig);
 										},
-										className: `inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isNextLocked ? "bg-slate-700 hover:bg-slate-800" : "bg-emerald-700 hover:bg-emerald-800"}`,
+										className: `inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors cursor-pointer max-w-full text-center leading-snug ${isNextLocked ? "bg-slate-700 hover:bg-slate-800" : "bg-emerald-700 hover:bg-emerald-800"}`,
 										children: [isNextLocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-											className: "w-4 h-4",
+											className: "w-4 h-4 shrink-0",
 											"aria-hidden": "true"
 										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, {
-											className: "w-4 h-4",
+											className: "w-4 h-4 shrink-0",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nextPackInfo.nextPack.id.startsWith("kaymakamlik-deneme-") ? `Sıradaki Deneme (${nextPackInfo.nextPack.title})${isNextLocked ? " · Pro" : ""}` : `Sıradaki Test (Test ${String(nextPackInfo.nextPack.testNumber).padStart(2, "0")})${isNextLocked ? " · Pro" : ""}` })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "break-words",
+											children: nextPackInfo.nextPack.id.startsWith("kaymakamlik-deneme-") ? `Sıradaki Deneme (${nextPackInfo.nextPack.title})${isNextLocked ? " · Pro" : ""}` : `Sıradaki Test (Test ${String(nextPackInfo.nextPack.testNumber).padStart(2, "0")})${isNextLocked ? " · Pro" : ""}`
+										})]
 									});
 								})() : !activeConfig.testPackId && activeConfig.mode === "subject" && activeConfig.subjectId === "demokratiklesme" && DEMOKRATIKLESME_KARMA_TEST_PACKS[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
@@ -5115,25 +5118,28 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 											studyStyle: activeConfig.studyStyle
 										});
 									},
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0",
+									className: "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer max-w-full text-center leading-snug",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, {
-										className: "w-4 h-4",
+										className: "w-4 h-4 shrink-0",
 										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "İnsan Hakları Test 01’e Geç (20 Soru)" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "break-words",
+										children: "İnsan Hakları Test 01’e Geç (20 Soru)"
+									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => onStartExam({ ...activeConfig }),
-									className: "inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+									className: "inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
-										className: "w-4 h-4",
+										className: "w-4 h-4 shrink-0",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tekrar Çöz" })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: onExitExam,
-									className: "px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+									className: "px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer shrink-0",
 									children: "Ana Sayfaya Dön"
 								})
 							]
@@ -5505,7 +5511,7 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "lg:col-span-8 min-w-0 bg-[#F0F7FF] dark:bg-slate-900 neon-card-sky rounded-xl p-3.5 sm:p-5 flex flex-col min-h-[calc(100dvh-12.5rem)] sm:min-h-[calc(100dvh-11rem)]",
+				className: "lg:col-span-8 min-w-0 max-w-full overflow-hidden bg-[#F0F7FF] dark:bg-slate-900 neon-card-sky rounded-xl p-3 sm:p-5 flex flex-col min-h-[calc(100dvh-12.5rem)] sm:min-h-[calc(100dvh-11rem)]",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-200/70 dark:border-slate-800 shrink-0",
@@ -5615,28 +5621,34 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-auto sticky bottom-2 z-20 pt-2.5 pb-1 -mx-2 px-2 sm:-mx-3 sm:px-3 border-t border-sky-200/70 dark:border-slate-800 bg-[#F0F7FF]/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-b-xl flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3 shrink-0",
+						className: "mt-auto sticky bottom-2 z-20 pt-2.5 pb-1 -mx-1 px-1 sm:-mx-3 sm:px-3 border-t border-sky-200/70 dark:border-slate-800 bg-[#F0F7FF]/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-b-xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 shrink-0",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								disabled: currentIndex === 0,
 								onClick: () => setCurrentIndex((i) => Math.max(0, i - 1)),
-								className: "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0",
+								className: "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, {
 									className: "w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0",
 									"aria-hidden": "true"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Önceki" })]
 							}),
-							selectedOption !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							selectedOption !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: clearSelection,
-								className: "px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0",
-								children: "Seçimi Temizle"
+								className: "px-2 sm:px-3 py-2 text-[11px] sm:text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "sm:hidden",
+									children: "Temizle"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden sm:inline",
+									children: "Seçimi Temizle"
+								})]
 							}),
 							currentIndex < activeQuestions.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setCurrentIndex((i) => Math.min(activeQuestions.length - 1, i + 1)),
-								className: "inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+								className: "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Sonraki" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
 									className: "w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0",
 									"aria-hidden": "true"
@@ -5644,7 +5656,7 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: finishExam,
-								className: "px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+								className: "px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer shrink-0",
 								children: "Sonuçları Gör"
 							})
 						]
@@ -9057,11 +9069,11 @@ var AnayasaTestPacksSection = ({ initialScope = "karma", isProLocked = false, on
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2 flex flex-wrap gap-2",
+			className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2 flex flex-col sm:flex-row sm:flex-wrap gap-2 overflow-hidden",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: () => setScope("karma"),
-				className: `flex-1 min-w-[240px] px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${scope === "karma" ? "bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"}`,
+				className: `w-full sm:w-auto sm:flex-1 sm:min-w-[220px] min-w-0 break-words px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${scope === "karma" ? "bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"}`,
 				children: [
 					"Anayasa Hukuku Karma · ",
 					ANAYASA_KARMA_TEST_PACKS.length,
@@ -9072,7 +9084,7 @@ var AnayasaTestPacksSection = ({ initialScope = "karma", isProLocked = false, on
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: () => setScope("2709"),
-				className: `flex-1 min-w-[240px] px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${scope === "2709" ? "bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"}`,
+				className: `w-full sm:w-auto sm:flex-1 sm:min-w-[220px] min-w-0 break-words px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${scope === "2709" ? "bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"}`,
 				children: [
 					"2709 Sayılı Anayasa · ",
 					ANAYASA_2709_TEST_PACKS.length,
@@ -9230,7 +9242,7 @@ var LegislationLibraryPage = ({ initialSubjectFilter = "ALL", filterNonce = 0, i
 				className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
 				children: isNoPdfSubject ? `${activeSubjectSpec.questionCount} çekirdek sınav sorusu · 30 özgün akademik test · Toplam ${(SUBJECT_QUESTION_COUNTS[activeSubjectSpec.id] ?? 0).toLocaleString("tr-TR")} soru ve soru-cevap kartları` : subjectFilter !== "ALL" ? `${filteredPdfs.length} Kanun, KHK ve CBK · Toplam ${(SUBJECT_QUESTION_COUNTS[activeSubjectSpec.id] ?? 0).toLocaleString("tr-TR")} soru ve ${subjectCards.length} soru-cevap kartı` : `${filteredPdfs.length} Kanun, KHK ve CBK · ${ALL_QUESTIONS.length.toLocaleString("tr-TR")} soru ve soru-cevap kartları`
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-2",
+				className: "flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0",
 				children: [subjectFilter !== "ALL" && onStartExam && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onStartExam({
@@ -9575,20 +9587,23 @@ var NAV_ITEMS = [
 ];
 var Navbar = ({ activeSection, onNavigate, isDark, onToggleDark, isProActive = false, onOpenProModal, isPushEnabled = false, onTogglePush }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-		className: "sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800",
+		className: "sticky top-0 z-30 w-full max-w-full overflow-x-clip bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-[max(0.625rem,env(safe-area-inset-top))] flex flex-col gap-1",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between gap-2 min-h-[36px]",
+				className: "flex items-center justify-between gap-2 min-h-[36px] min-w-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onNavigate("overview"),
-					className: "inline-flex items-center gap-2 font-display text-base sm:text-xl font-bold tracking-tight text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400",
+					className: "inline-flex items-center gap-1.5 sm:gap-2 font-display text-[15px] sm:text-xl font-bold tracking-tight text-[#0F2942] dark:text-sky-200 min-w-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: "/assets/logo-emblem.png",
 						alt: "Makama Doğru logosu",
 						className: "w-7 h-7 sm:w-8 sm:h-8 rounded-full object-contain shrink-0"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Makama Doğru" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "truncate",
+						children: "Makama Doğru"
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1.5 sm:gap-2 shrink-0",
 					children: [
@@ -9660,13 +9675,13 @@ var Navbar = ({ activeSection, onNavigate, isDark, onToggleDark, isProActive = f
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 				"aria-label": "Ana gezinme",
-				className: "grid grid-cols-3 sm:flex sm:items-center sm:gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 sm:border-t-0",
+				className: "grid grid-cols-3 sm:flex sm:items-center sm:gap-6 text-[11px] sm:text-sm font-medium text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 sm:border-t-0 min-w-0",
 				children: NAV_ITEMS.map((item) => {
 					const isActive = activeSection === item.id;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => onNavigate(item.id),
-						className: `py-2 sm:py-1.5 text-center sm:text-left border-b-2 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${isActive ? "border-[#0F2942] dark:border-sky-300 text-[#0F2942] dark:text-sky-200 font-semibold" : "border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600"}`,
+						className: `py-2 sm:py-1.5 px-1 sm:px-0 min-w-0 text-center sm:text-left leading-tight border-b-2 transition-colors whitespace-normal sm:whitespace-nowrap break-words cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${isActive ? "border-[#0F2942] dark:border-sky-300 text-[#0F2942] dark:text-sky-200 font-semibold" : "border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600"}`,
 						children: item.label
 					}, item.id);
 				})
@@ -9769,22 +9784,22 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 		const totalQuestions = SUBJECT_QUESTION_COUNTS[subject.id] ?? 0;
 		const hasThirtyPackBank = subject.id === "turkce" || subject.id === "inkilap" || subject.id === "sosyo_ekonomik" || subject.id === "demokratiklesme";
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: `border rounded-xl p-3 transition-colors flex flex-col justify-between gap-2 ${theme.card}`,
+			className: `border rounded-xl p-3 transition-colors flex flex-col justify-between gap-2 min-w-0 overflow-hidden ${theme.card}`,
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: () => onOpenSubjectResources(subject.id),
-				className: "text-left space-y-1 cursor-pointer group",
+				className: "text-left space-y-1 cursor-pointer group min-w-0 w-full",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1.5 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
 						className: `w-4 h-4 shrink-0 ${theme.icon}`,
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-semibold text-sm text-slate-800 dark:text-slate-100 group-hover:text-slate-950 dark:group-hover:text-white truncate",
+						className: "font-semibold text-sm text-slate-800 dark:text-slate-100 group-hover:text-slate-950 dark:group-hover:text-white leading-snug break-words min-w-0",
 						children: subject.name
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs text-slate-600/90 dark:text-slate-400",
+					className: "text-xs text-slate-600/90 dark:text-slate-400 break-words",
 					children: [
 						pdfCount > 0 ? `${pdfCount} PDF · ` : "",
 						hasThirtyPackBank ? "30 Test · " : "",
@@ -9798,11 +9813,11 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 					]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: `pt-1.5 border-t flex items-center justify-between gap-2 text-xs ${theme.divider}`,
+				className: `pt-1.5 border-t flex items-center justify-between gap-2 text-xs min-w-0 ${theme.divider}`,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => onOpenSubjectResources(subject.id),
-					className: `font-medium cursor-pointer whitespace-nowrap transition-colors ${theme.link}`,
+					className: `font-medium cursor-pointer text-left leading-snug break-words transition-colors ${theme.link}`,
 					children: pdfCount > 0 ? hasThirtyPackBank ? "PDF ve 30 Test →" : "PDF ve Soru Kartı →" : "30 Test ve Soru Kartı →"
 				})
 			})]
@@ -9875,17 +9890,20 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 										showImmediateFeedback: true
 									});
 								},
-								className: "text-left bg-emerald-50/55 dark:bg-emerald-950/30 rounded-xl p-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/55 neon-card-emerald neon-card-emerald-interactive space-y-1 cursor-pointer",
+								className: "text-left bg-emerald-50/55 dark:bg-emerald-950/30 rounded-xl p-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/55 neon-card-emerald neon-card-emerald-interactive space-y-1 cursor-pointer min-w-0 overflow-hidden",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-1.5",
+									className: "flex items-center justify-between gap-1 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-semibold text-sm text-slate-900 dark:text-slate-100 inline-flex items-center gap-1",
+										className: "font-semibold text-xs sm:text-sm text-slate-900 dark:text-slate-100 inline-flex items-center gap-1 min-w-0",
 										children: [packLocked && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
 											className: "w-3 h-3 text-amber-600 shrink-0",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: pack.title })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "truncate",
+											children: pack.title
+										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono-tabular text-[11px] font-bold text-emerald-800 dark:text-emerald-300 shrink-0",
+										className: "font-mono-tabular text-[10px] sm:text-[11px] font-bold text-emerald-800 dark:text-emerald-300 shrink-0",
 										children: idx === 0 && isProLocked ? "Ücretsiz" : isProActive ? "Pro" : "120 Soru"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -9912,16 +9930,16 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 								});
 								else onNavigateAnalytics();
 							},
-							className: "text-left bg-rose-50/50 dark:bg-rose-950/30 rounded-xl p-3 hover:bg-rose-50 dark:hover:bg-rose-950/50 neon-card-rose neon-card-rose-interactive space-y-1 cursor-pointer",
+							className: "text-left bg-rose-50/50 dark:bg-rose-950/30 rounded-xl p-3 hover:bg-rose-50 dark:hover:bg-rose-950/50 neon-card-rose neon-card-rose-interactive space-y-1 cursor-pointer min-w-0 overflow-hidden",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
+								className: "flex items-center justify-between gap-2 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2",
+									className: "flex items-center gap-2 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
 										className: "w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-sm text-slate-900 dark:text-slate-100",
+										className: "font-semibold text-sm text-slate-900 dark:text-slate-100 break-words min-w-0",
 										children: "Yanlış Soru Tekrarı"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -9929,22 +9947,22 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 									children: [wrongQuestionIds.length, " Soru"]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-600 dark:text-slate-400",
+								className: "text-xs text-slate-600 dark:text-slate-400 break-words",
 								children: wrongQuestionIds.length > 0 ? "Hatalı yanıtlanan soruları çöz" : "Henüz hatalı soru kaydı yok"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onNavigateAnalytics,
-							className: "text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors space-y-1 cursor-pointer",
+							className: "text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors space-y-1 cursor-pointer min-w-0 overflow-hidden",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
+								className: "flex items-center justify-between gap-2 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2",
+									className: "flex items-center gap-2 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, {
 										className: "w-4 h-4 text-[#0F2942] dark:text-sky-300 shrink-0",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-sm text-slate-900 dark:text-slate-100",
+										className: "font-semibold text-sm text-slate-900 dark:text-slate-100 break-words min-w-0",
 										children: "Performans ve Net Analizi"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -9952,7 +9970,7 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 									children: [savedResults.length, " Kayıt"]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-600 dark:text-slate-400",
+								className: "text-xs text-slate-600 dark:text-slate-400 break-words",
 								children: "Ders başarı yüzdeleri ve yanlış defteri"
 							})]
 						})]
@@ -10821,7 +10839,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capgo/native-purchases/dist/esm/index.js
-var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-BMAvWWv_.js").then((m) => new m.NativePurchasesWeb()), []) });
+var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DwT9bEfp.js").then((m) => new m.NativePurchasesWeb()), []) });
 var PRO_SUBSCRIPTION_ID = "mulkiye_pro_subscription";
 var PRO_BASE_PLAN_ID = "pro-6-aylik";
 var PRO_DURATION_LABEL = "6 Ay";
@@ -10968,18 +10986,21 @@ async function refreshProStatus() {
 		};
 		if (resp.status === 401 || resp.ok && data && !data.active) saveEntitlementToken(null);
 	} catch {}
-	if (isAndroidNativeBillingPlatform() && config?.configured) try {
+	if (isAndroidNativeBillingPlatform()) try {
 		const { purchases } = await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS });
 		const activeSub = findLatestPurchasedProTransaction(purchases);
 		if (activeSub?.purchaseToken) {
-			const verified = await verifyPurchaseTokenOnServer(activeSub.purchaseToken, activeSub.productIdentifier);
-			return {
-				active: verified.active,
-				entitlement: verified.entitlement,
-				serverConfigured,
-				checkedAt,
-				error: verified.error
-			};
+			await ensurePurchaseAcknowledged(activeSub);
+			if (config?.configured) {
+				const verified = await verifyPurchaseTokenOnServer(activeSub.purchaseToken, activeSub.productIdentifier);
+				return {
+					active: verified.active,
+					entitlement: verified.entitlement,
+					serverConfigured,
+					checkedAt,
+					error: verified.error
+				};
+			}
 		}
 	} catch {}
 	return {
@@ -10988,6 +11009,16 @@ async function refreshProStatus() {
 		serverConfigured,
 		checkedAt
 	};
+}
+async function ensurePurchaseAcknowledged(transaction) {
+	if (transaction.isAcknowledged) return true;
+	if (transaction.purchaseState !== "1" || !transaction.purchaseToken) return false;
+	try {
+		await NativePurchases.acknowledgePurchase({ purchaseToken: transaction.purchaseToken });
+		return true;
+	} catch {
+		return false;
+	}
 }
 function findLatestPurchasedProTransaction(purchases) {
 	const matching = purchases.filter((p) => p.productIdentifier === "mulkiye_pro_subscription" && p.purchaseState === "1" && Boolean(p.purchaseToken));
@@ -11015,7 +11046,7 @@ async function purchaseProSubscription() {
 			...productLookup.product?.offerToken ? { offerToken: productLookup.product.offerToken } : {},
 			productType: PURCHASE_TYPE.SUBS,
 			quantity: 1,
-			autoAcknowledgePurchases: false
+			autoAcknowledgePurchases: true
 		});
 		if (transaction.purchaseState === "0") return {
 			ok: true,
@@ -11030,10 +11061,15 @@ async function purchaseProSubscription() {
 			entitlement: null,
 			error: "Google Play satın alma jetonu alınamadı."
 		};
+		const clientAcknowledged = await ensurePurchaseAcknowledged(transaction);
 		const verified = await verifyPurchaseTokenOnServer(transaction.purchaseToken, transaction.productIdentifier || "mulkiye_pro_subscription");
-		if (verified.active && !verified.entitlement?.acknowledged && !transaction.isAcknowledged) try {
-			await NativePurchases.acknowledgePurchase({ purchaseToken: transaction.purchaseToken });
-		} catch {}
+		if (!verified.active && !verified.ok) return {
+			ok: false,
+			active: false,
+			pending: clientAcknowledged,
+			entitlement: verified.entitlement,
+			error: clientAcknowledged ? "Ödemeniz Google Play tarafından onaylandı; sunucu doğrulaması tamamlandığında aboneliğiniz açılacaktır. Lütfen birkaç dakika sonra uygulamayı yeniden açın." : verified.error
+		};
 		return {
 			ok: verified.ok,
 			active: verified.active,
@@ -11128,18 +11164,18 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": "Makama Doğru Pro",
-		className: "fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto",
+		className: "fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs px-3 sm:px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))] flex items-center justify-center overflow-hidden",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden my-auto",
+			className: "w-full max-w-md max-h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-[#0F2942] dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between gap-3 border-b border-slate-800",
+				className: "bg-[#0F2942] dark:bg-slate-950 text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, {
 						className: "w-5 h-5 text-amber-300 shrink-0",
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-lg font-bold tracking-tight truncate",
+						className: "font-display text-base sm:text-lg font-bold tracking-tight truncate",
 						children: "Makama Doğru Pro"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -11150,10 +11186,10 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-5 space-y-5",
+				className: "flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 sm:space-y-5",
 				children: [
 					reasonHint && !status.active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200",
+						className: "rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200 break-words",
 						children: reasonHint
 					}),
 					status.active && status.entitlement ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -11167,7 +11203,7 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pro Aboneliğiniz Aktif" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs text-slate-600 dark:text-slate-300",
+								className: "text-xs text-slate-600 dark:text-slate-300 break-words",
 								children: [
 									"Bitiş Tarihi:",
 									" ",
@@ -11184,21 +11220,24 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 								},
 								className: "inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline cursor-pointer pt-1",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, {
-									className: "w-3.5 h-3.5",
+									className: "w-3.5 h-3.5 shrink-0",
 									"aria-hidden": "true"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Aboneliği Yönet" })]
 							})
 						]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-xl border border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/30 px-4 py-3.5 flex items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-sm font-semibold text-[#0F2942] dark:text-sky-100",
-							children: [PRO_DURATION_LABEL, "lık Tam Erişim"]
+						className: "rounded-xl border border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/30 px-3.5 sm:px-4 py-3 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-sm font-semibold text-[#0F2942] dark:text-sky-100 break-words",
+								children: [PRO_DURATION_LABEL, "lık Tam Erişim"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 dark:text-slate-400 break-words",
+								children: "İstediğiniz zaman iptal edilebilir"
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-500 dark:text-slate-400",
-							children: "İstediğiniz zaman iptal edilebilir"
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 shrink-0",
+							className: "text-lg sm:text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0",
 							children: loadingProduct ? "..." : displayedPrice
 						})]
 					}),
@@ -11208,21 +11247,21 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 							className: "text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400",
 							children: "Pro ile Sahip Olacaklarınız"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-							className: "space-y-2.5 text-sm text-slate-700 dark:text-slate-200",
+							className: "space-y-2.5 text-[13px] sm:text-sm text-slate-700 dark:text-slate-200",
 							children: PRO_BENEFITS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-								className: "flex items-start gap-2.5",
+								className: "flex items-start gap-2.5 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
 									className: "w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5",
 									"aria-hidden": "true"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "leading-snug",
+									className: "leading-snug min-w-0 break-words",
 									children: item
 								})]
 							}, item))
 						})]
 					}),
 					feedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: `rounded-xl border px-3.5 py-2.5 text-xs ${feedback.type === "error" ? "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200" : feedback.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200" : "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200"}`,
+						className: `rounded-xl border px-3.5 py-2.5 text-xs break-words ${feedback.type === "error" ? "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200" : feedback.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200" : "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200"}`,
 						children: feedback.text
 					}),
 					!status.active && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -11231,11 +11270,14 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 						onClick: () => {
 							handlePurchase();
 						},
-						className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer",
+						className: "w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, {
 							className: "w-4 h-4 shrink-0",
 							"aria-hidden": "true"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: submitting ? "İşlem Yapılıyor..." : `${displayedPrice} / 6 Ay — Pro Al` })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "break-words",
+							children: submitting ? "İşlem Yapılıyor..." : `${displayedPrice} / 6 Ay — Pro Al`
+						})]
 					})
 				]
 			})]
@@ -12122,7 +12164,7 @@ function App() {
 		else setPushNotice("Bildirimler kapatıldı.");
 	}, [pushStatus]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100",
+		className: "min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navbar, {
 				activeSection,
@@ -12143,7 +12185,7 @@ function App() {
 				children: pushNotice
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex-1",
+				className: "flex-1 min-w-0 w-full",
 				children: [
 					activeSection === "overview" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OverviewPage, {
 						onStartExam: handleStartExam,
@@ -12204,13 +12246,13 @@ function App() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3",
+						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: "/assets/logo-emblem.png",
 							alt: "Makama Doğru logosu",
 							className: "w-9 h-9 rounded-full object-contain shrink-0"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-0.5",
+							className: "space-y-0.5 min-w-0 break-words",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "font-semibold text-slate-700 dark:text-slate-200",
 								children: "Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu"

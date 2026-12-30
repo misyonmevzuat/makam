@@ -285,24 +285,28 @@ export async function refreshProStatus(): Promise<ProStatusSnapshot> {
     }
   }
 
-  if (isAndroidNativeBillingPlatform() && config?.configured) {
+  if (isAndroidNativeBillingPlatform()) {
     try {
       const { purchases } = await NativePurchases.getPurchases({
         productType: PURCHASE_TYPE.SUBS,
       });
       const activeSub = findLatestPurchasedProTransaction(purchases);
       if (activeSub?.purchaseToken) {
-        const verified = await verifyPurchaseTokenOnServer(
-          activeSub.purchaseToken,
-          activeSub.productIdentifier
-        );
-        return {
-          active: verified.active,
-          entitlement: verified.entitlement,
-          serverConfigured,
-          checkedAt,
-          error: verified.error,
-        };
+        // Always acknowledge completed Play purchases immediately so Google Play does not block renewals or auto-refund.
+        await ensurePurchaseAcknowledged(activeSub);
+        if (config?.configured) {
+          const verified = await verifyPurchaseTokenOnServer(
+            activeSub.purchaseToken,
+            activeSub.productIdentifier
+          );
+          return {
+            active: verified.active,
+            entitlement: verified.entitlement,
+            serverConfigured,
+            checkedAt,
+            error: verified.error,
+          };
+        }
       }
     } catch {
       // Silent fallback on background refresh
@@ -315,6 +319,19 @@ export async function refreshProStatus(): Promise<ProStatusSnapshot> {
     serverConfigured,
     checkedAt,
   };
+}
+
+async function ensurePurchaseAcknowledged(transaction: Transaction): Promise<boolean> {
+  if (transaction.isAcknowledged) return true;
+  if (transaction.purchaseState !== '1' || !transaction.purchaseToken) return false;
+  try {
+    await NativePurchases.acknowledgePurchase({
+      purchaseToken: transaction.purchaseToken,
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function findLatestPurchasedProTransaction(purchases: Transaction[]): Transaction | null {
@@ -366,7 +383,7 @@ export async function purchaseProSubscription(): Promise<{
         : {}),
       productType: PURCHASE_TYPE.SUBS,
       quantity: 1,
-      autoAcknowledgePurchases: false,
+      autoAcknowledgePurchases: true,
     });
 
     if (transaction.purchaseState === '0') {
@@ -389,19 +406,24 @@ export async function purchaseProSubscription(): Promise<{
       };
     }
 
+    // Acknowledge immediately on Play as soon as payment completes, before server verification.
+    const clientAcknowledged = await ensurePurchaseAcknowledged(transaction);
+
     const verified = await verifyPurchaseTokenOnServer(
       transaction.purchaseToken,
       transaction.productIdentifier || PRO_SUBSCRIPTION_ID
     );
 
-    if (verified.active && !verified.entitlement?.acknowledged && !transaction.isAcknowledged) {
-      try {
-        await NativePurchases.acknowledgePurchase({
-          purchaseToken: transaction.purchaseToken,
-        });
-      } catch {
-        // Server already attempts acknowledgment; ignore client fallback error
-      }
+    if (!verified.active && !verified.ok) {
+      return {
+        ok: false,
+        active: false,
+        pending: clientAcknowledged,
+        entitlement: verified.entitlement,
+        error: clientAcknowledged
+          ? 'Ödemeniz Google Play tarafından onaylandı; sunucu doğrulaması tamamlandığında aboneliğiniz açılacaktır. Lütfen birkaç dakika sonra uygulamayı yeniden açın.'
+          : verified.error,
+      };
     }
 
     return {
@@ -474,6 +496,8 @@ export async function restoreProSubscription(): Promise<{
         error: 'Bu Google Play hesabında aktif Makama Doğru Pro aboneliği bulunamadı.',
       };
     }
+
+    await ensurePurchaseAcknowledged(latest);
 
     const verified = await verifyPurchaseTokenOnServer(
       latest.purchaseToken,

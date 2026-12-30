@@ -156,20 +156,20 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
     return (
       <div
         key={subject.id}
-        className={`border rounded-xl p-3 transition-colors flex flex-col justify-between gap-2 ${theme.card}`}
+        className={`border rounded-xl p-3 transition-colors flex flex-col justify-between gap-2 min-w-0 overflow-hidden ${theme.card}`}
       >
         <button
           type="button"
           onClick={() => onOpenSubjectResources(subject.id)}
-          className="text-left space-y-1 cursor-pointer group"
+          className="text-left space-y-1 cursor-pointer group min-w-0 w-full"
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <Icon className={`w-4 h-4 shrink-0 ${theme.icon}`} aria-hidden="true" />
-            <span className="font-semibold text-sm text-slate-800 dark:text-slate-100 group-hover:text-slate-950 dark:group-hover:text-white truncate">
+            <span className="font-semibold text-sm text-slate-800 dark:text-slate-100 group-hover:text-slate-950 dark:group-hover:text-white leading-snug break-words min-w-0">
               {subject.name}
             </span>
           </div>
-          <p className="text-xs text-slate-600/90 dark:text-slate-400">
+          <p className="text-xs text-slate-600/90 dark:text-slate-400 break-words">
             {pdfCount > 0 ? `${pdfCount} PDF · ` : ''}
             {hasThirtyPackBank ? '30 Test · ' : ''}
             {cardCount} Soru Kartı ·{' '}
@@ -179,11 +179,11 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </p>
         </button>
 
-        <div className={`pt-1.5 border-t flex items-center justify-between gap-2 text-xs ${theme.divider}`}>
+        <div className={`pt-1.5 border-t flex items-center justify-between gap-2 text-xs min-w-0 ${theme.divider}`}>
           <button
             type="button"
             onClick={() => onOpenSubjectResources(subject.id)}
-            className={`font-medium cursor-pointer whitespace-nowrap transition-colors ${theme.link}`}
+            className={`font-medium cursor-pointer text-left leading-snug break-words transition-colors ${theme.link}`}
           >
             {pdfCount > 0
               ? hasThirtyPackBank
@@ -265,14 +265,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     showImmediateFeedback: true,
                   });
                 }}
-                className="text-left bg-emerald-50/55 dark:bg-emerald-950/30 rounded-xl p-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/55 neon-card-emerald neon-card-emerald-interactive space-y-1 cursor-pointer"
+                className="text-left bg-emerald-50/55 dark:bg-emerald-950/30 rounded-xl p-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/55 neon-card-emerald neon-card-emerald-interactive space-y-1 cursor-pointer min-w-0 overflow-hidden"
               >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 inline-flex items-center gap-1">
+                <div className="flex items-center justify-between gap-1 min-w-0">
+                  <span className="font-semibold text-xs sm:text-sm text-slate-900 dark:text-slate-100 inline-flex items-center gap-1 min-w-0">
                     {packLocked && <Lock className="w-3 h-3 text-amber-600 shrink-0" aria-hidden="true" />}
-                    <span>{pack.title}</span>
+                    <span className="truncate">{pack.title}</span>
                   </span>
-                  <span className="font-mono-tabular text-[11px] font-bold text-emerald-800 dark:text-emerald-300 shrink-0">
+                  <span className="font-mono-tabular text-[10px] sm:text-[11px] font-bold text-emerald-800 dark:text-emerald-300 shrink-0">
                     {idx === 0 && isProLocked ? 'Ücretsiz' : isProActive ? 'Pro' : '120 Soru'}
                   </span>
                 </div>
@@ -305,12 +305,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 onNavigateAnalytics();
               }
             }}
-            className="text-left bg-rose-50/50 dark:bg-rose-950/30 rounded-xl p-3 hover:bg-rose-50 dark:hover:bg-rose-950/50 neon-card-rose neon-card-rose-interactive space-y-1 cursor-pointer"
+            className="text-left bg-rose-50/50 dark:bg-rose-950/30 rounded-xl p-3 hover:bg-rose-50 dark:hover:bg-rose-950/50 neon-card-rose neon-card-rose-interactive space-y-1 cursor-pointer min-w-0 overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <RotateCcw className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" aria-hidden="true" />
-                <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 break-words min-w-0">
                   Yanlış Soru Tekrarı
                 </span>
               </div>
@@ -318,7 +318,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 {wrongQuestionIds.length} Soru
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words">
               {wrongQuestionIds.length > 0
                 ? 'Hatalı yanıtlanan soruları çöz'
                 : 'Henüz hatalı soru kaydı yok'}
@@ -328,12 +328,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <button
             type="button"
             onClick={onNavigateAnalytics}
-            className="text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors space-y-1 cursor-pointer"
+            className="text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors space-y-1 cursor-pointer min-w-0 overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <BarChart3 className="w-4 h-4 text-[#0F2942] dark:text-sky-300 shrink-0" aria-hidden="true" />
-                <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 break-words min-w-0">
                   Performans ve Net Analizi
                 </span>
               </div>
@@ -341,7 +341,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 {savedResults.length} Kayıt
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">Ders başarı yüzdeleri ve yanlış defteri</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words">Ders başarı yüzdeleri ve yanlış defteri</p>
           </button>
         </div>
       </section>

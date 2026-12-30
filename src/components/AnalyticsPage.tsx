@@ -302,9 +302,9 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                   showImmediateFeedback: true,
                 })
               }
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors max-w-full text-center cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Tüm Yanlışları Tekrar Çöz</span>
             </button>
           )}

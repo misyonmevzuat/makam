@@ -36,11 +36,11 @@ export const AnayasaTestPacksSection: React.FC<AnayasaTestPacksSectionProps> = (
 
   return (
     <div className="space-y-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2 flex flex-wrap gap-2">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2 flex flex-col sm:flex-row sm:flex-wrap gap-2 overflow-hidden">
         <button
           type="button"
           onClick={() => setScope('karma')}
-          className={`flex-1 min-w-[240px] px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${
+          className={`w-full sm:w-auto sm:flex-1 sm:min-w-[220px] min-w-0 break-words px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${
             scope === 'karma'
               ? 'bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs'
               : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -52,7 +52,7 @@ export const AnayasaTestPacksSection: React.FC<AnayasaTestPacksSectionProps> = (
         <button
           type="button"
           onClick={() => setScope('2709')}
-          className={`flex-1 min-w-[240px] px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${
+          className={`w-full sm:w-auto sm:flex-1 sm:min-w-[220px] min-w-0 break-words px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left sm:text-center ${
             scope === '2709'
               ? 'bg-[#0F2942] dark:bg-sky-700 text-white shadow-xs'
               : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'

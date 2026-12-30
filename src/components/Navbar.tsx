@@ -38,20 +38,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   onTogglePush,
 }) => {
   return (
-    <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+    <header className="sticky top-0 z-30 w-full max-w-full overflow-x-clip bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-[max(0.625rem,env(safe-area-inset-top))] flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-2 min-h-[36px]">
+        <div className="flex items-center justify-between gap-2 min-h-[36px] min-w-0">
           <button
             type="button"
             onClick={() => onNavigate('overview')}
-            className="inline-flex items-center gap-2 font-display text-base sm:text-xl font-bold tracking-tight text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400"
+            className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-[15px] sm:text-xl font-bold tracking-tight text-[#0F2942] dark:text-sky-200 min-w-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400"
           >
             <img
               src="/assets/logo-emblem.png"
               alt="Makama Doğru logosu"
               className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-contain shrink-0"
             />
-            <span>Makama Doğru</span>
+            <span className="truncate">Makama Doğru</span>
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <nav
           aria-label="Ana gezinme"
-          className="grid grid-cols-3 sm:flex sm:items-center sm:gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 sm:border-t-0"
+          className="grid grid-cols-3 sm:flex sm:items-center sm:gap-6 text-[11px] sm:text-sm font-medium text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 sm:border-t-0 min-w-0"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`py-2 sm:py-1.5 text-center sm:text-left border-b-2 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${
+                className={`py-2 sm:py-1.5 px-1 sm:px-0 min-w-0 text-center sm:text-left leading-tight border-b-2 transition-colors whitespace-normal sm:whitespace-nowrap break-words cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${
                   isActive
                     ? 'border-[#0F2942] dark:border-sky-300 text-[#0F2942] dark:text-sky-200 font-semibold'
                     : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600'

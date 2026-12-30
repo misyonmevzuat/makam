@@ -545,18 +545,18 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         }
                         onStartExam(nextExamConfig);
                       }}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white rounded-lg transition-colors cursor-pointer max-w-full text-center leading-snug ${
                         isNextLocked
                           ? 'bg-slate-700 hover:bg-slate-800'
                           : 'bg-emerald-700 hover:bg-emerald-800'
                       }`}
                     >
                       {isNextLocked ? (
-                        <Lock className="w-4 h-4" aria-hidden="true" />
+                        <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
                       ) : (
-                        <SkipForward className="w-4 h-4" aria-hidden="true" />
+                        <SkipForward className="w-4 h-4 shrink-0" aria-hidden="true" />
                       )}
-                      <span>
+                      <span className="break-words">
                         {nextPackInfo.nextPack.id.startsWith('kaymakamlik-deneme-')
                           ? `Sıradaki Deneme (${nextPackInfo.nextPack.title})${isNextLocked ? ' · Pro' : ''}`
                           : `Sıradaki Test (Test ${String(nextPackInfo.nextPack.testNumber).padStart(2, '0')})${isNextLocked ? ' · Pro' : ''}`}
@@ -584,10 +584,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                         studyStyle: activeConfig.studyStyle,
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer max-w-full text-center leading-snug"
                   >
-                    <SkipForward className="w-4 h-4" aria-hidden="true" />
-                    <span>İnsan Hakları Test 01’e Geç (20 Soru)</span>
+                    <SkipForward className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="break-words">İnsan Hakları Test 01’e Geç (20 Soru)</span>
                   </button>
                 )
               )}
@@ -598,15 +598,15 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                     ...activeConfig,
                   })
                 }
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
               >
-                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Tekrar Çöz</span>
               </button>
               <button
                 type="button"
                 onClick={onExitExam}
-                className="px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer shrink-0"
               >
                 Ana Sayfaya Dön
               </button>
@@ -932,7 +932,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
       {/* Main Two-Column Exam Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
         {/* Left Question Stage — Pale Blue Card with crisp thin border and outer neon ambient */}
-        <div className="lg:col-span-8 min-w-0 bg-[#F0F7FF] dark:bg-slate-900 neon-card-sky rounded-xl p-3.5 sm:p-5 flex flex-col min-h-[calc(100dvh-12.5rem)] sm:min-h-[calc(100dvh-11rem)]">
+        <div className="lg:col-span-8 min-w-0 max-w-full overflow-hidden bg-[#F0F7FF] dark:bg-slate-900 neon-card-sky rounded-xl p-3 sm:p-5 flex flex-col min-h-[calc(100dvh-12.5rem)] sm:min-h-[calc(100dvh-11rem)]">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-200/70 dark:border-slate-800 shrink-0">
             <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 min-w-0 break-words">
               {currentSubject.categoryLabel} · {currentSubject.name} ·{' '}
@@ -1035,12 +1035,12 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
           </div>
 
           {/* Bottom Question Navigation */}
-          <div className="mt-auto sticky bottom-2 z-20 pt-2.5 pb-1 -mx-2 px-2 sm:-mx-3 sm:px-3 border-t border-sky-200/70 dark:border-slate-800 bg-[#F0F7FF]/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-b-xl flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="mt-auto sticky bottom-2 z-20 pt-2.5 pb-1 -mx-1 px-1 sm:-mx-3 sm:px-3 border-t border-sky-200/70 dark:border-slate-800 bg-[#F0F7FF]/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-b-xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
               <span>Önceki</span>
@@ -1050,9 +1050,10 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={clearSelection}
-                className="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-2 sm:px-3 py-2 text-[11px] sm:text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
               >
-                Seçimi Temizle
+                <span className="sm:hidden">Temizle</span>
+                <span className="hidden sm:inline">Seçimi Temizle</span>
               </button>
             )}
 
@@ -1062,7 +1063,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                 onClick={() =>
                   setCurrentIndex((i) => Math.min(activeQuestions.length - 1, i + 1))
                 }
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors cursor-pointer shrink-0"
               >
                 <span>Sonraki</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
@@ -1071,7 +1072,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={finishExam}
-                className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer shrink-0"
               >
                 Sonuçları Gör
               </button>

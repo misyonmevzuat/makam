@@ -176,7 +176,7 @@ export default function App() {
   }, [pushStatus]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Navbar
         activeSection={activeSection}
         onNavigate={handleNavigate}
@@ -200,7 +200,7 @@ export default function App() {
         </div>
       )}
 
-      <div className="flex-1">
+      <div className="flex-1 min-w-0 w-full">
         {activeSection === 'overview' && (
           <OverviewPage
             onStartExam={handleStartExam}
@@ -269,13 +269,13 @@ export default function App() {
 
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <img
               src="/assets/logo-emblem.png"
               alt="Makama Doğru logosu"
               className="w-9 h-9 rounded-full object-contain shrink-0"
             />
-            <div className="space-y-0.5">
+            <div className="space-y-0.5 min-w-0 break-words">
               <p className="font-semibold text-slate-700 dark:text-slate-200">
                 Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu
               </p>

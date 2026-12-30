@@ -111,13 +111,13 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Makama Doğru Pro"
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs px-3 sm:px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))] flex items-center justify-center overflow-hidden"
     >
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden my-auto">
-        <div className="bg-[#0F2942] dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between gap-3 border-b border-slate-800">
+      <div className="w-full max-w-md max-h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+        <div className="bg-[#0F2942] dark:bg-slate-950 text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <Crown className="w-5 h-5 text-amber-300 shrink-0" aria-hidden="true" />
-            <h2 className="font-display text-lg font-bold tracking-tight truncate">
+            <h2 className="font-display text-base sm:text-lg font-bold tracking-tight truncate">
               Makama Doğru Pro
             </h2>
           </div>
@@ -131,9 +131,9 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 sm:space-y-5">
           {reasonHint && !status.active && (
-            <p className="rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <p className="rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200 break-words">
               {reasonHint}
             </p>
           )}
@@ -144,7 +144,7 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Pro Aboneliğiniz Aktif</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-600 dark:text-slate-300 break-words">
                 Bitiş Tarihi:{' '}
                 <span className="font-semibold text-slate-900 dark:text-white">
                   {formatDateTr(status.entitlement.expiresAt)}
@@ -158,22 +158,22 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline cursor-pointer pt-1"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Aboneliği Yönet</span>
                 </button>
               )}
             </div>
           ) : (
-            <div className="rounded-xl border border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/30 px-4 py-3.5 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-[#0F2942] dark:text-sky-100">
+            <div className="rounded-xl border border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/30 px-3.5 sm:px-4 py-3 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-[#0F2942] dark:text-sky-100 break-words">
                   {PRO_DURATION_LABEL}lık Tam Erişim
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400 break-words">
                   İstediğiniz zaman iptal edilebilir
                 </p>
               </div>
-              <p className="text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 shrink-0">
+              <p className="text-lg sm:text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0">
                 {loadingProduct ? '...' : displayedPrice}
               </p>
             </div>
@@ -183,14 +183,14 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Pro ile Sahip Olacaklarınız
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+            <ul className="space-y-2.5 text-[13px] sm:text-sm text-slate-700 dark:text-slate-200">
               {PRO_BENEFITS.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
+                <li key={item} className="flex items-start gap-2.5 min-w-0">
                   <CheckCircle2
                     className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <span className="leading-snug">{item}</span>
+                  <span className="leading-snug min-w-0 break-words">{item}</span>
                 </li>
               ))}
             </ul>
@@ -198,7 +198,7 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
 
           {feedback && (
             <div
-              className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+              className={`rounded-xl border px-3.5 py-2.5 text-xs break-words ${
                 feedback.type === 'error'
                   ? 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200'
                   : feedback.type === 'success'
@@ -217,10 +217,10 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
               onClick={() => {
                 void handlePurchase();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer"
             >
               <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>
+              <span className="break-words">
                 {submitting
                   ? 'İşlem Yapılıyor...'
                   : `${displayedPrice} / ${PRO_DURATION_LABEL} — Pro Al`}

@@ -198,7 +198,7 @@ export const LegislationLibraryPage: React.FC<LegislationLibraryPageProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0">
             {subjectFilter !== 'ALL' && onStartExam && (
               <button
                 type="button"

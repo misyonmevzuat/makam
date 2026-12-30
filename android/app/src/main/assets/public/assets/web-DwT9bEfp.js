@@ -1,4 +1,4 @@
-import { t as WebPlugin } from "./index-T7pn44zk.js";
+import { t as WebPlugin } from "./index-AJAfO-ry.js";
 // node_modules/@capgo/native-purchases/dist/esm/web.js
 var NativePurchasesWeb = class extends WebPlugin {
 	async configure(options) {}
