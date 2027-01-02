@@ -252,7 +252,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 onClick={() => {
                   if (packLocked && onOpenProModal) {
                     onOpenProModal(
-                      `${pack.title} ve tüm 20 tam deneme Makama Doğru Pro (899 TL / 6 Ay) kapsamındadır.`
+                      `${pack.title} ve tüm 20 tam deneme Makama Doğru Pro kapsamındadır.`
                     );
                     return;
                   }

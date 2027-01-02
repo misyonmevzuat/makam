@@ -120,7 +120,7 @@ export default function App() {
     (config: ExamConfig) => {
       if (isProLocked && config.testPackId && !isFreePreviewPackId(config.testPackId)) {
         handleOpenProModal(
-          'Bu test / deneme Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.'
+          'Bu test / deneme Makama Doğru Pro üyeliği ile açılır.'
         );
         return;
       }

@@ -139,7 +139,7 @@ const PackCard: React.FC<PackCardProps> = ({
           onClick={() => {
             if (isLocked && onOpenProModal) {
               onOpenProModal(
-                `${pack.title} (Test ${String(pack.testNumber).padStart(2, '0')}) Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.`
+                `${pack.title} (Test ${String(pack.testNumber).padStart(2, '0')}) Makama Doğru Pro üyeliği ile açılır.`
               );
               return;
             }

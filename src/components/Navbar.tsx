@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenProModal}
-                aria-label={isProActive ? 'Pro Aktif' : 'Pro 899 TL'}
+                aria-label={isProActive ? 'Pro Aktif' : 'Makama Doğru Pro'}
                 className={`inline-flex items-center justify-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${
                   isProActive
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
@@ -72,12 +72,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     Pro<span className="hidden sm:inline"> Aktif</span>
                   </span>
                 ) : (
-                  <>
-                    <span className="sm:hidden">
-                      Pro<span className="hidden min-[380px]:inline"> · 899₺</span>
-                    </span>
-                    <span className="hidden sm:inline">Pro · 899 TL</span>
-                  </>
+                  <span>
+                    Pro<span className="hidden sm:inline">’ya Geç</span>
+                  </span>
                 )}
               </button>
             )}

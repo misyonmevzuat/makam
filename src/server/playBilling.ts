@@ -6,7 +6,7 @@ export const PRO_SUBSCRIPTION_PRODUCT_ID = 'mulkiye_pro_subscription';
 export const PRO_BASE_PLAN_ID = 'pro-6-aylik';
 export const PRO_OFFER_ID = 'kaymakamlik-2027-erken-kayit';
 export const PRO_DISPLAY_NAME = 'Makama Doğru Pro — 6 Aylık Tam Erişim';
-export const PRO_FALLBACK_PRICE_TEXT = '899,00 TL';
+export const PRO_FALLBACK_PRICE_TEXT = '1.079,99 TL';
 export const PRO_DURATION_LABEL = '6 Ay';
 
 const ANDROID_PUBLISHER_SCOPE = 'https://www.googleapis.com/auth/androidpublisher';

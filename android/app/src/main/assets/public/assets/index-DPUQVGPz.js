@@ -4841,7 +4841,7 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 								type: "button",
 								onClick: () => {
 									if (packLocked && onOpenProModal) {
-										onOpenProModal(`${pack.title} ve tüm 20 tam deneme Makama Doğru Pro (899 TL / 6 Ay) kapsamındadır.`);
+										onOpenProModal(`${pack.title} ve tüm 20 tam deneme Makama Doğru Pro kapsamındadır.`);
 										return;
 									}
 									onStartExam({
@@ -5086,7 +5086,7 @@ var ExamWorkspace = ({ activeConfig, onStartExam, onExitExam, onCompleteExam, on
 										type: "button",
 										onClick: () => {
 											if (isNextLocked && onOpenProModal) {
-												onOpenProModal(`${nextPackInfo.nextPack.title} Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.`);
+												onOpenProModal(`${nextPackInfo.nextPack.title} Makama Doğru Pro üyeliği ile açılır.`);
 												return;
 											}
 											onStartExam(nextExamConfig);
@@ -8859,7 +8859,7 @@ var PackCard = ({ pack, stats, subjectId, examTitlePrefix, isLocked, isFreePrevi
 				type: "button",
 				onClick: () => {
 					if (isLocked && onOpenProModal) {
-						onOpenProModal(`${pack.title} (Test ${String(pack.testNumber).padStart(2, "0")}) Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.`);
+						onOpenProModal(`${pack.title} (Test ${String(pack.testNumber).padStart(2, "0")}) Makama Doğru Pro üyeliği ile açılır.`);
 						return;
 					}
 					onStartExam({
@@ -9610,7 +9610,7 @@ var Navbar = ({ activeSection, onNavigate, isDark, onToggleDark, isProActive = f
 						onOpenProModal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onOpenProModal,
-							"aria-label": isProActive ? "Pro Aktif" : "Pro 899 TL",
+							"aria-label": isProActive ? "Pro Aktif" : "Makama Doğru Pro",
 							className: `inline-flex items-center justify-center gap-1 h-8 px-2 sm:px-2.5 rounded-lg border text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2942] dark:focus-visible:outline-sky-400 ${isProActive ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800" : "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800/70"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, {
 								className: "w-3.5 h-3.5 shrink-0",
@@ -9618,15 +9618,9 @@ var Navbar = ({ activeSection, onNavigate, isDark, onToggleDark, isProActive = f
 							}), isProActive ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Pro", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden sm:inline",
 								children: " Aktif"
-							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "sm:hidden",
-								children: ["Pro", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "hidden min-[380px]:inline",
-									children: " · 899₺"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Pro", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden sm:inline",
-								children: "Pro · 899 TL"
+								children: "’ya Geç"
 							})] })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -9878,7 +9872,7 @@ var OverviewPage = ({ onStartExam, onOpenSubjectResources, onNavigateAnalytics, 
 								type: "button",
 								onClick: () => {
 									if (packLocked && onOpenProModal) {
-										onOpenProModal(`${pack.title} ve tüm 20 tam deneme Makama Doğru Pro (899 TL / 6 Ay) kapsamındadır.`);
+										onOpenProModal(`${pack.title} ve tüm 20 tam deneme Makama Doğru Pro kapsamındadır.`);
 										return;
 									}
 									onStartExam({
@@ -10839,7 +10833,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capgo/native-purchases/dist/esm/index.js
-var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-CNifnWuv.js").then((m) => new m.NativePurchasesWeb()), []) });
+var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DKC16G4r.js").then((m) => new m.NativePurchasesWeb()), []) });
 var PRO_SUBSCRIPTION_ID = "mulkiye_pro_subscription";
 var PRO_BASE_PLAN_ID = "pro-6-aylik";
 var PRO_DURATION_LABEL = "6 Ay";
@@ -10880,7 +10874,7 @@ async function fetchBillingServerConfig() {
 			basePlanId: data.basePlanId || "pro-6-aylik",
 			offerId: data.offerId || "kaymakamlik-2027-erken-kayit",
 			displayName: data.displayName || "Makama Doğru Pro — 6 Aylık Tam Erişim",
-			priceText: data.priceText || "899,00 TL",
+			priceText: data.priceText || "1.079,99 TL",
 			durationLabel: data.durationLabel || "6 Ay"
 		};
 	} catch {
@@ -10949,7 +10943,7 @@ async function fetchPlaySubscriptionProduct() {
 			product: {
 				title: chosen.title || "Makama Doğru Pro — 6 Aylık Tam Erişim",
 				description: chosen.description || "6 Aylık Makama Doğru Pro Tam Erişim",
-				priceText: chosen.priceString || "899,00 TL",
+				priceText: chosen.priceString || "1.079,99 TL",
 				introPriceText: chosen.introductoryPrice?.priceString ?? null,
 				currencyCode: chosen.currencyCode || "TRY",
 				offerToken: chosen.offerToken,
@@ -11207,7 +11201,7 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 			cancelled = true;
 		};
 	}, [isAndroidNative]);
-	const renewalPrice = storeProduct?.priceText || "899,00 TL";
+	const renewalPrice = storeProduct?.priceText || "1.079,99 TL";
 	const hasIntroDiscount = Boolean(storeProduct?.introPriceText && storeProduct.introPriceText !== renewalPrice);
 	const displayedPrice = hasIntroDiscount ? storeProduct.introPriceText : renewalPrice;
 	const isBusy = submitting || restoring;
@@ -12253,7 +12247,7 @@ function App() {
 	}, []);
 	const handleStartExam = (0, import_react.useCallback)((config) => {
 		if (isProLocked && config.testPackId && !isFreePreviewPackId(config.testPackId)) {
-			handleOpenProModal("Bu test / deneme Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.");
+			handleOpenProModal("Bu test / deneme Makama Doğru Pro üyeliği ile açılır.");
 			return;
 		}
 		setActiveExamConfig({ ...config });

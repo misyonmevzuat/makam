@@ -287,7 +287,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                   onClick={() => {
                     if (packLocked && onOpenProModal) {
                       onOpenProModal(
-                        `${pack.title} ve tüm 20 tam deneme Makama Doğru Pro (899 TL / 6 Ay) kapsamındadır.`
+                        `${pack.title} ve tüm 20 tam deneme Makama Doğru Pro kapsamındadır.`
                       );
                       return;
                     }
@@ -539,7 +539,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
                       onClick={() => {
                         if (isNextLocked && onOpenProModal) {
                           onOpenProModal(
-                            `${nextPackInfo.nextPack.title} Makama Doğru Pro (899 TL / 6 Ay) üyeliği ile açılır.`
+                            `${nextPackInfo.nextPack.title} Makama Doğru Pro üyeliği ile açılır.`
                           );
                           return;
                         }
