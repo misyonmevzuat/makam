@@ -1,13 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnalyticsPage } from './components/AnalyticsPage';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { ContactPage } from './components/ContactPage';
-import { ExamWorkspace } from './components/ExamWorkspace';
-import { LegislationLibraryPage } from './components/LegislationLibraryPage';
 import { AppSection, Navbar } from './components/Navbar';
 import { OverviewPage } from './components/OverviewPage';
 import { PrivacyLegalPage } from './components/PrivacyLegalPage';
 import { ProSubscriptionModal } from './components/ProSubscriptionModal';
-import { ReportQuestionPage } from './components/ReportQuestionPage';
 import {
   refreshProStatus,
   type ProStatusSnapshot,
@@ -18,13 +14,38 @@ import {
   subscribePushStatus,
   type PushStatusSnapshot,
 } from './services/pushNotifications';
-import { isFreePreviewPackId } from './data/questions';
+import { isFreePreviewPackId } from './data/overviewMeta';
 import { ExamConfig, ExamSessionResult, Question, SubjectId } from './types/exam';
 import {
   clearAllResults,
   loadSavedResults,
   saveExamResult,
 } from './utils/examScoring';
+
+const AnalyticsPage = lazy(() =>
+  import('./components/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
+);
+const ExamWorkspace = lazy(() =>
+  import('./components/ExamWorkspace').then((m) => ({ default: m.ExamWorkspace }))
+);
+const LegislationLibraryPage = lazy(() =>
+  import('./components/LegislationLibraryPage').then((m) => ({ default: m.LegislationLibraryPage }))
+);
+const ReportQuestionPage = lazy(() =>
+  import('./components/ReportQuestionPage').then((m) => ({ default: m.ReportQuestionPage }))
+);
+
+function SectionLoader() {
+  return (
+    <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 px-4 py-12 text-slate-500 dark:text-slate-400">
+      <div
+        className="w-7 h-7 rounded-full border-3 border-slate-200 dark:border-slate-700 border-t-[#0F2942] dark:border-t-sky-400 animate-spin"
+        aria-hidden="true"
+      />
+      <p className="text-xs font-medium">İçerik yükleniyor...</p>
+    </div>
+  );
+}
 
 const DARK_MODE_STORAGE_KEY = 'mulkiye_dark_mode_v1';
 
@@ -272,54 +293,62 @@ export default function App() {
         )}
 
         {activeSection === 'legislation' && (
-          <LegislationLibraryPage
-            initialSubjectFilter={legislationFilter}
-            filterNonce={legislationNonce}
-            isProLocked={isProLocked}
-            onOpenProModal={handleOpenProModal}
-            onStartExam={handleStartExam}
-          />
+          <Suspense fallback={<SectionLoader />}>
+            <LegislationLibraryPage
+              initialSubjectFilter={legislationFilter}
+              filterNonce={legislationNonce}
+              isProLocked={isProLocked}
+              onOpenProModal={handleOpenProModal}
+              onStartExam={handleStartExam}
+            />
+          </Suspense>
         )}
 
         {keepExamMounted && (
           <div className={activeSection === 'exam' ? 'block' : 'hidden'}>
-            <ExamWorkspace
-              activeConfig={activeExamConfig}
-              onStartExam={handleStartExam}
-              onExitExam={() => {
-                setActiveExamConfig(null);
-                setActiveSection('overview');
-              }}
-              onCompleteExam={handleCompleteExam}
-              onReportQuestion={handleReportFromExam}
-              savedResults={savedResults}
-              isProLocked={isProLocked}
-              onOpenProModal={handleOpenProModal}
-            />
+            <Suspense fallback={<SectionLoader />}>
+              <ExamWorkspace
+                activeConfig={activeExamConfig}
+                onStartExam={handleStartExam}
+                onExitExam={() => {
+                  setActiveExamConfig(null);
+                  setActiveSection('overview');
+                }}
+                onCompleteExam={handleCompleteExam}
+                onReportQuestion={handleReportFromExam}
+                savedResults={savedResults}
+                isProLocked={isProLocked}
+                onOpenProModal={handleOpenProModal}
+              />
+            </Suspense>
           </div>
         )}
 
         {activeSection === 'analytics' && (
-          <AnalyticsPage
-            savedResults={savedResults}
-            onClearHistory={handleClearHistory}
-            onStartExam={handleStartExam}
-          />
+          <Suspense fallback={<SectionLoader />}>
+            <AnalyticsPage
+              savedResults={savedResults}
+              onClearHistory={handleClearHistory}
+              onStartExam={handleStartExam}
+            />
+          </Suspense>
         )}
 
         {activeSection === 'contact' && <ContactPage />}
 
         {activeSection === 'report' && (
-          <ReportQuestionPage
-            prefilledQuestion={reportedQuestionDraft}
-            hasActiveExam={activeExamConfig !== null}
-            onBackToExam={() => {
-              setActiveSection('exam');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onClearPrefill={() => setReportedQuestionDraft(null)}
-            onNavigate={handleNavigate}
-          />
+          <Suspense fallback={<SectionLoader />}>
+            <ReportQuestionPage
+              prefilledQuestion={reportedQuestionDraft}
+              hasActiveExam={activeExamConfig !== null}
+              onBackToExam={() => {
+                setActiveSection('exam');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onClearPrefill={() => setReportedQuestionDraft(null)}
+              onNavigate={handleNavigate}
+            />
+          </Suspense>
         )}
 
         {activeSection === 'privacy' && <PrivacyLegalPage onNavigate={handleNavigate} />}

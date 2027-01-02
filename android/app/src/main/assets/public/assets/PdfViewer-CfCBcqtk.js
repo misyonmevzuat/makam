@@ -1,0 +1,423 @@
+import { n as __toESM } from "./rolldown-runtime-C78Zp_UF.js";
+import { r as require_react, t as require_jsx_runtime } from "./vendor-react-CkmXO987.js";
+import { n as GlobalWorkerOptions, r as getDocument, t as pdf_worker_min_default } from "./vendor-pdfjs-XmJQp_jH.js";
+import { p as X, v as LoaderCircle } from "./index-D7XCV6ip.js";
+import { t as createLucideIcon } from "./createLucideIcon-CfNQG4Hp.js";
+import { t as Search } from "./search-BoqnPyg0.js";
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Maximize2 = createLucideIcon("maximize-2", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "m21 3-7 7",
+		key: "1l2asr"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M9 21H3v-6",
+		key: "wtvkvv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Minimize2 = createLucideIcon("minimize-2", [
+	["path", {
+		d: "m14 10 7-7",
+		key: "oa77jy"
+	}],
+	["path", {
+		d: "M20 10h-6V4",
+		key: "mjg0md"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M4 14h6v6",
+		key: "rmj7iw"
+	}]
+]);
+// src/components/PdfViewer.tsx
+var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
+var import_jsx_runtime = require_jsx_runtime();
+GlobalWorkerOptions.workerSrc = pdf_worker_min_default;
+var PdfPageCanvas = ({ pdfDoc, pageNumber, baseWidth, defaultAspectRatio, scrollRoot, registerPageRef, isSearchMatch }) => {
+	const containerRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const renderTaskRef = (0, import_react.useRef)(null);
+	const [shouldRender, setShouldRender] = (0, import_react.useState)(pageNumber <= 3);
+	const [pageSize, setPageSize] = (0, import_react.useState)(() => ({
+		width: Math.round(baseWidth),
+		height: Math.round(baseWidth * defaultAspectRatio)
+	}));
+	const setRefs = (0, import_react.useCallback)((el) => {
+		containerRef.current = el;
+		registerPageRef(pageNumber, el);
+	}, [pageNumber, registerPageRef]);
+	(0, import_react.useEffect)(() => {
+		const el = containerRef.current;
+		if (!el || !scrollRoot) return;
+		const renderObserver = new IntersectionObserver((entries) => {
+			for (const entry of entries) if (entry.isIntersecting) setShouldRender(true);
+		}, {
+			root: scrollRoot,
+			rootMargin: "600px 0px"
+		});
+		renderObserver.observe(el);
+		return () => renderObserver.disconnect();
+	}, [scrollRoot]);
+	(0, import_react.useEffect)(() => {
+		if (!shouldRender) return;
+		let cancelled = false;
+		const renderPage = async () => {
+			try {
+				const page = await pdfDoc.getPage(pageNumber);
+				if (cancelled) return;
+				const fitScale = baseWidth / page.getViewport({ scale: 1 }).width;
+				const viewport = page.getViewport({ scale: fitScale });
+				setPageSize({
+					width: Math.round(viewport.width),
+					height: Math.round(viewport.height)
+				});
+				const canvas = canvasRef.current;
+				if (!canvas) return;
+				const dpr = Math.min(window.devicePixelRatio || 1, 2);
+				canvas.width = Math.floor(viewport.width * dpr);
+				canvas.height = Math.floor(viewport.height * dpr);
+				canvas.style.width = `${Math.round(viewport.width)}px`;
+				canvas.style.height = `${Math.round(viewport.height)}px`;
+				const ctx = canvas.getContext("2d");
+				if (!ctx) return;
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				if (renderTaskRef.current) try {
+					renderTaskRef.current.cancel();
+				} catch {}
+				const task = page.render({
+					canvasContext: ctx,
+					viewport,
+					canvas
+				});
+				renderTaskRef.current = task;
+				await task.promise;
+			} catch (err) {
+				if (err && typeof err === "object" && "name" in err && err.name === "RenderingCancelledException") return;
+			}
+		};
+		renderPage();
+		return () => {
+			cancelled = true;
+			if (renderTaskRef.current) try {
+				renderTaskRef.current.cancel();
+			} catch {}
+		};
+	}, [
+		pdfDoc,
+		pageNumber,
+		baseWidth,
+		shouldRender
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: setRefs,
+		style: {
+			width: pageSize.width,
+			minHeight: pageSize.height
+		},
+		className: `mx-auto bg-white shadow-sm rounded-md overflow-hidden border transition-colors ${isSearchMatch ? "border-amber-500 ring-2 ring-amber-300 dark:ring-amber-500/50" : "border-slate-200 dark:border-slate-700"}`,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+			ref: canvasRef,
+			className: "block bg-white pointer-events-none"
+		})
+	});
+};
+var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) => {
+	const scrollContainerRef = (0, import_react.useRef)(null);
+	const pageRefs = (0, import_react.useRef)(/* @__PURE__ */ new Map());
+	const mouseDragRef = (0, import_react.useRef)(null);
+	const [pdfDoc, setPdfDoc] = (0, import_react.useState)(null);
+	const [numPages, setNumPages] = (0, import_react.useState)(0);
+	const [containerWidth, setContainerWidth] = (0, import_react.useState)(640);
+	const [defaultAspectRatio, setDefaultAspectRatio] = (0, import_react.useState)(1.414);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [isExpanded, setIsExpanded] = (0, import_react.useState)(false);
+	const [searchTerm, setSearchTerm] = (0, import_react.useState)("");
+	const [isSearching, setIsSearching] = (0, import_react.useState)(false);
+	const [hasSearched, setHasSearched] = (0, import_react.useState)(false);
+	const [matchedPages, setMatchedPages] = (0, import_react.useState)([]);
+	const [activeMatchIdx, setActiveMatchIdx] = (0, import_react.useState)(0);
+	(0, import_react.useEffect)(() => {
+		const el = scrollContainerRef.current;
+		if (!el) return;
+		const updateWidth = () => {
+			const usable = Math.max(260, el.clientWidth - 24);
+			setContainerWidth(Math.min(820, usable));
+		};
+		updateWidth();
+		const ro = new ResizeObserver(updateWidth);
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, [isExpanded]);
+	(0, import_react.useEffect)(() => {
+		let cancelled = false;
+		let activeTask = null;
+		setIsLoading(true);
+		setErrorMsg(null);
+		setPdfDoc(null);
+		setNumPages(0);
+		setMatchedPages([]);
+		setActiveMatchIdx(0);
+		setHasSearched(false);
+		setSearchTerm("");
+		pageRefs.current.clear();
+		const loadPdf = async () => {
+			try {
+				const res = await fetch(pdf.path);
+				if (!res.ok) throw new Error(`HTTP ${res.status}`);
+				const buffer = await res.arrayBuffer();
+				if (cancelled) return;
+				const loadingTask = getDocument({ data: new Uint8Array(buffer) });
+				activeTask = loadingTask;
+				const doc = await loadingTask.promise;
+				if (cancelled) {
+					await loadingTask.destroy();
+					return;
+				}
+				const vp = (await doc.getPage(1)).getViewport({ scale: 1 });
+				if (!cancelled) {
+					setDefaultAspectRatio(vp.height / vp.width);
+					setPdfDoc(doc);
+					setNumPages(doc.numPages);
+					setIsLoading(false);
+					if (scrollContainerRef.current) scrollContainerRef.current.scrollTop = 0;
+				}
+			} catch {
+				if (!cancelled) {
+					setErrorMsg("PDF belgesi yüklenirken bir hata oluştu.");
+					setIsLoading(false);
+				}
+			}
+		};
+		loadPdf();
+		return () => {
+			cancelled = true;
+			if (activeTask) activeTask.destroy().catch(() => void 0);
+		};
+	}, [pdf.path]);
+	const registerPageRef = (0, import_react.useCallback)((pageNumber, el) => {
+		if (el) pageRefs.current.set(pageNumber, el);
+		else pageRefs.current.delete(pageNumber);
+	}, []);
+	const jumpToPage = (0, import_react.useCallback)((targetPage) => {
+		const el = pageRefs.current.get(targetPage);
+		if (el) el.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+	}, []);
+	const handleSearchInPdf = async (e) => {
+		e.preventDefault();
+		const query = searchTerm.trim().toLocaleLowerCase("tr-TR");
+		if (!query || !pdfDoc) {
+			setMatchedPages([]);
+			setHasSearched(false);
+			return;
+		}
+		setIsSearching(true);
+		setHasSearched(true);
+		try {
+			const matches = [];
+			for (let p = 1; p <= pdfDoc.numPages; p++) if ((await (await pdfDoc.getPage(p)).getTextContent()).items.map((item) => "str" in item ? item.str : "").join(" ").toLocaleLowerCase("tr-TR").includes(query)) matches.push(p);
+			setMatchedPages(matches);
+			setActiveMatchIdx(0);
+			if (matches.length > 0) jumpToPage(matches[0]);
+		} finally {
+			setIsSearching(false);
+		}
+	};
+	const cycleMatch = (dir) => {
+		if (matchedPages.length === 0) return;
+		const nextIdx = (activeMatchIdx + dir + matchedPages.length) % matchedPages.length;
+		setActiveMatchIdx(nextIdx);
+		jumpToPage(matchedPages[nextIdx]);
+	};
+	const handlePointerDown = (e) => {
+		if (e.pointerType !== "mouse" || e.button > 0 || !scrollContainerRef.current) return;
+		mouseDragRef.current = {
+			pointerId: e.pointerId,
+			startY: e.clientY,
+			startScrollTop: scrollContainerRef.current.scrollTop
+		};
+		try {
+			e.currentTarget.setPointerCapture(e.pointerId);
+		} catch {}
+	};
+	const handlePointerMove = (e) => {
+		const st = mouseDragRef.current;
+		if (!st || st.pointerId !== e.pointerId || !scrollContainerRef.current) return;
+		const dy = e.clientY - st.startY;
+		scrollContainerRef.current.scrollTop = st.startScrollTop - dy;
+	};
+	const handlePointerUp = (e) => {
+		if (mouseDragRef.current?.pointerId === e.pointerId) mouseDragRef.current = null;
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		onContextMenu: (e) => e.preventDefault(),
+		onDragStart: (e) => e.preventDefault(),
+		className: isExpanded ? "fixed inset-3 z-50 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden select-none" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col select-none",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-[#F0F7FF] dark:bg-slate-800/80 flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					className: "text-sm sm:text-base font-bold text-[#0F2942] dark:text-sky-200 truncate min-w-0",
+					children: [
+						pdf.code,
+						" — ",
+						pdf.title
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1.5 shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setIsExpanded((v) => !v),
+						className: "inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-[#0F2942] dark:text-sky-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer",
+						title: isExpanded ? "Küçült" : "Tam Ekran",
+						children: [isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "hidden sm:inline",
+							children: isExpanded ? "Küçült" : "Genişlet"
+						})]
+					}), onClose && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "PDF okuyucuyu kapat",
+						title: "Kapat",
+						className: "inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700 transition-colors cursor-pointer shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center gap-2 text-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleSearchInPdf,
+					className: "flex items-center gap-1.5 w-full",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative flex-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {
+								className: "w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "search",
+								value: searchTerm,
+								onChange: (e) => {
+									setSearchTerm(e.target.value);
+									setHasSearched(false);
+									if (!e.target.value.trim()) setMatchedPages([]);
+								},
+								placeholder: "PDF içinde madde veya kelime ara...",
+								"aria-label": "PDF içinde ara",
+								className: "w-full pl-8 pr-2 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-md focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "submit",
+							disabled: !pdfDoc || isSearching,
+							className: "px-2.5 py-1 font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#0F2942] dark:text-sky-200 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 shrink-0",
+							children: isSearching ? "..." : "Bul"
+						}),
+						matchedPages.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1 font-mono-tabular text-[11px] text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 rounded px-1.5 py-0.5 shrink-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									activeMatchIdx + 1,
+									"/",
+									matchedPages.length
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => cycleMatch(-1),
+									"aria-label": "Önceki eşleşme",
+									className: "hover:text-amber-950 dark:hover:text-white cursor-pointer",
+									children: "↑"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => cycleMatch(1),
+									"aria-label": "Sonraki eşleşme",
+									className: "hover:text-amber-950 dark:hover:text-white cursor-pointer",
+									children: "↓"
+								})
+							]
+						}),
+						hasSearched && !isSearching && matchedPages.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[11px] text-slate-500 dark:text-slate-400 shrink-0",
+							children: "Yok"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				ref: scrollContainerRef,
+				onPointerDown: handlePointerDown,
+				onPointerMove: handlePointerMove,
+				onPointerUp: handlePointerUp,
+				onPointerCancel: handlePointerUp,
+				style: { touchAction: "pan-y" },
+				className: `no-scrollbar bg-slate-200/75 dark:bg-slate-800/90 overflow-y-auto overflow-x-hidden p-3 space-y-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing ${isExpanded ? "flex-1" : heightClassName}`,
+				children: [
+					isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "h-full flex flex-col items-center justify-center gap-2 text-slate-600 dark:text-slate-300",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-6 h-6 animate-spin text-[#0F2942] dark:text-sky-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs font-medium",
+							children: "PDF yükleniyor..."
+						})]
+					}),
+					errorMsg && !isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "h-full flex flex-col items-center justify-center gap-2 text-center p-6",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-medium text-rose-700 dark:text-rose-400",
+							children: errorMsg
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: "Lütfen internet bağlantınızı kontrol edip belgeyi yeniden açın."
+						})]
+					}),
+					!isLoading && !errorMsg && pdfDoc && Array.from({ length: numPages }, (_, i) => i + 1).map((pageNum) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PdfPageCanvas, {
+						pdfDoc,
+						pageNumber: pageNum,
+						baseWidth: containerWidth,
+						defaultAspectRatio,
+						scrollRoot: scrollContainerRef.current,
+						registerPageRef,
+						isSearchMatch: matchedPages.includes(pageNum)
+					}, `${pdf.id}-${pageNum}`))
+				]
+			})
+		]
+	});
+};
+export { PdfViewer };

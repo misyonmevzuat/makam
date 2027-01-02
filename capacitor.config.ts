@@ -11,6 +11,7 @@ const config: CapacitorConfig = {
     allowNavigation: ['makamadogru.popaholicstv.com'],
   },
   android: {
+    backgroundColor: '#162534',
     allowMixedContent: false,
     captureInput: true,
     webContentsDebuggingEnabled: false,

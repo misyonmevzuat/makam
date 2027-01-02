@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
@@ -15,14 +15,13 @@ import {
 } from 'lucide-react';
 import { getPdfsBySubject } from '../data/legislationPdfs';
 import {
-  BASE_GENEL_DENEME_PACKS,
-  QUESTION_MAP,
-  SUBJECT_QUESTION_COUNTS,
-} from '../data/questions';
+  DENEME_PACK_META,
+  SUBJECT_FLASHCARD_COUNTS_META,
+  SUBJECT_QUESTION_COUNTS_META,
+} from '../data/overviewMeta';
 import { SUBJECTS } from '../data/subjects';
 import { ExamConfig, ExamSessionResult, SubjectId } from '../types/exam';
 import { collectWrongQuestionIds } from '../utils/examScoring';
-import { getFlashcardsForSubject } from '../utils/subjectFlashcards';
 
 interface OverviewPageProps {
   onStartExam: (config: ExamConfig) => void;
@@ -130,12 +129,30 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   onOpenProModal,
 }) => {
 
-  const wrongQuestionIds = useMemo(() => {
-    const map: Record<string, number> = {};
-    Object.values(QUESTION_MAP).forEach((q) => {
-      map[q.id] = q.correctIndex;
-    });
-    return collectWrongQuestionIds(savedResults, map);
+  const [wrongQuestionIds, setWrongQuestionIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (savedResults.length === 0) {
+      setWrongQuestionIds([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      import('../data/questions')
+        .then(({ QUESTION_MAP }) => {
+          if (cancelled) return;
+          const map: Record<string, number> = {};
+          Object.values(QUESTION_MAP).forEach((q) => {
+            map[q.id] = q.correctIndex;
+          });
+          setWrongQuestionIds(collectWrongQuestionIds(savedResults, map));
+        })
+        .catch(() => undefined);
+    }, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [savedResults]);
 
   const gygkSubjects = useMemo(() => SUBJECTS.filter((s) => s.category === 'GYGK'), []);
@@ -145,8 +162,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
     const Icon = SUBJECT_ICONS[subject.id];
     const theme = SUBJECT_THEMES[subject.id];
     const pdfCount = getPdfsBySubject(subject.id).length;
-    const cardCount = getFlashcardsForSubject(subject.id).length;
-    const totalQuestions = SUBJECT_QUESTION_COUNTS[subject.id] ?? 0;
+    const cardCount = SUBJECT_FLASHCARD_COUNTS_META[subject.id] ?? 0;
+    const totalQuestions = SUBJECT_QUESTION_COUNTS_META[subject.id] ?? 0;
     const hasThirtyPackBank =
       subject.id === 'turkce' ||
       subject.id === 'inkilap' ||
@@ -240,7 +257,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          {BASE_GENEL_DENEME_PACKS.map((pack, idx) => {
+          {DENEME_PACK_META.map((pack, idx) => {
             const latestAttempt = savedResults.find(
               (r) => r.mode === 'full' && r.title.includes(pack.title)
             );
@@ -260,7 +277,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     mode: 'full',
                     testPackId: pack.id,
                     examTitlePrefix: 'Genel Kaymakamlık Denemesi',
-                    title: `Genel Kaymakamlık Denemesi · ${pack.title} (${pack.questions.length} Soru)`,
+                    title: `Genel Kaymakamlık Denemesi · ${pack.title} (${pack.questionCount} Soru)`,
                     durationMinutes: pack.durationMinutes,
                     showImmediateFeedback: true,
                   });

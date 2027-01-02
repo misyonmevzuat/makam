@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Play, Search, X } from 'lucide-react';
 import { LEGISLATION_PDFS, LegislationPdfItem } from '../data/legislationPdfs';
 import {
@@ -22,11 +22,26 @@ import { getFlashcardsForLaw, getFlashcardsForSubject } from '../utils/subjectFl
 import { FlashcardsSection } from './FlashcardsSection';
 import { LawActiveMode, LawCard } from './LawCard';
 import { LawSummaryPanel } from './LawSummaryPanel';
-import { PdfViewer } from './PdfViewer';
 import { AnayasaPackScope, AnayasaTestPacksSection } from './AnayasaTestPacksSection';
 import { IlIdaresiTestPacksSection } from './IlIdaresiTestPacksSection';
 import { LawTestPacksSection } from './LawTestPacksSection';
 import { TestPackSectionContent } from './TestPackSectionContent';
+
+const PdfViewer = lazy(() =>
+  import('./PdfViewer').then((m) => ({ default: m.PdfViewer }))
+);
+
+function PdfViewerFallback() {
+  return (
+    <div className="h-[440px] sm:h-[520px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+      <div
+        className="w-6 h-6 rounded-full border-3 border-slate-200 dark:border-slate-700 border-t-[#0F2942] dark:border-t-sky-400 animate-spin"
+        aria-hidden="true"
+      />
+      <p className="text-xs font-medium">PDF okuyucu hazırlanıyor...</p>
+    </div>
+  );
+}
 
 interface LegislationLibraryPageProps {
   initialSubjectFilter?: 'ALL' | SubjectId;
@@ -346,11 +361,13 @@ export const LegislationLibraryPage: React.FC<LegislationLibraryPageProps> = ({
           {rightMode === 'both' && (
             <div className="space-y-3">
               {selectedPdf.hasPdf !== false && (
-                <PdfViewer
-                  pdf={selectedPdf}
-                  heightClassName="h-[440px] sm:h-[520px]"
-                  onClose={handleCloseStage}
-                />
+                <Suspense fallback={<PdfViewerFallback />}>
+                  <PdfViewer
+                    pdf={selectedPdf}
+                    heightClassName="h-[440px] sm:h-[520px]"
+                    onClose={handleCloseStage}
+                  />
+                </Suspense>
               )}
               <FlashcardsSection
                 lockedLawCode={cardScope === 'law' ? selectedPdf.code : undefined}
@@ -384,11 +401,13 @@ export const LegislationLibraryPage: React.FC<LegislationLibraryPageProps> = ({
             (selectedPdf.hasPdf === false ? (
               <LawSummaryPanel pdf={selectedPdf} onSwitchMode={setRightMode} />
             ) : (
-              <PdfViewer
-                pdf={selectedPdf}
-                heightClassName="h-[540px] sm:h-[680px]"
-                onClose={handleCloseStage}
-              />
+              <Suspense fallback={<PdfViewerFallback />}>
+                <PdfViewer
+                  pdf={selectedPdf}
+                  heightClassName="h-[540px] sm:h-[680px]"
+                  onClose={handleCloseStage}
+                />
+              </Suspense>
             ))}
 
           {rightMode === 'testpacks' && (

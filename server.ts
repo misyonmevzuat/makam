@@ -596,13 +596,34 @@ async function startServer() {
   if (IS_PRODUCTION) {
     const distDir = path.resolve(__dirname, 'dist');
     const indexHtml = path.join(distDir, 'index.html');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replaceAll('\\', '/').toLowerCase();
+          if (normalized.endsWith('.pdf')) {
+            res.setHeader('Content-Disposition', 'inline');
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.setHeader('Cache-Control', 'no-store');
+          } else if (normalized.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (
+            normalized.includes('/assets/') &&
+            /\.(js|mjs|css|woff2?)$/i.test(normalized)
+          ) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\.(png|jpg|jpeg|webp|svg|ico)$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+          }
+        },
+      })
+    );
     app.get('*', (req: Request, res: Response, next) => {
       if (req.path.startsWith('/api/')) {
         next();
         return;
       }
       if (fs.existsSync(indexHtml)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexHtml);
         return;
       }

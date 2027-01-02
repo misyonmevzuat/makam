@@ -15,38 +15,69 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#162534" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/logo-emblem.png" />
+    <link rel="preload" as="image" href="/assets/logo-emblem.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        background-color: #162534;
+        padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+      }
+      #app-splash img {
+        width: min(184px, 48vw);
+        height: min(184px, 48vw);
+        object-fit: contain;
+        border-radius: 9999px;
+      }
+      #app-splash .splash-spinner {
+        width: 28px;
+        height: 28px;
+        border: 3px solid rgba(212, 175, 55, 0.22);
+        border-top-color: #d4af37;
+        border-radius: 9999px;
+        animation: app-splash-spin 0.85s linear infinite;
+      }
+      @keyframes app-splash-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script type="module" crossorigin src="/assets/index-ESKSHC3u.js"></script>
+    <script type="module" crossorigin src="/assets/index-D7XCV6ip.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-C78Zp_UF.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CkmXO987.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-anayasa2709-PjnkdHpB.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-anayasaKarma-CD-2NW05.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-gygk-C2gP7fHn.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-idare-a-DtNOW7fs.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-idare-b-CJ8ycNro.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-idare-c-sK-KVnca.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-mahalli-a-CzOn_QER.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-mahalli-b-CzKlGx_R.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-anayasa10-DmlcqvUg.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-idariyapi-a-B8jvAu8o.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-idariyapi-b-DT0oIXxi.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-demokratiklesme-D4FGcK7i.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-ekonomi-qx1WgaTl.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-deneme-1-DcZpS7_6.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-q-deneme-2-_X2YdkVA.js">
-    <link rel="modulepreload" crossorigin href="/assets/data-flashcards-BSeHgRGi.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-pdfjs-XmJQp_jH.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CUE9qTS7.css">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-CfNQG4Hp.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Ct7YMjkT.css">
   </head>
   <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0F2942] selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div id="app-splash" aria-label="Makama Doğru yükleniyor">
+        <img
+          src="/assets/logo-emblem.png"
+          alt="Makama Doğru"
+          width="184"
+          height="184"
+          fetchpriority="high"
+          decoding="sync"
+        />
+        <div class="splash-spinner" aria-hidden="true"></div>
+      </div>
+    </div>
   </body>
 </html>
