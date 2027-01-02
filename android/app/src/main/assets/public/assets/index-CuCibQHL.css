@@ -934,6 +934,10 @@
     justify-content: center;
   }
 
+  .justify-end {
+    justify-content: flex-end;
+  }
+
   .gap-1 {
     gap: var(--spacing);
   }
@@ -1929,10 +1933,6 @@
 
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
-  }
-
-  .pt-0\.5 {
-    padding-top: calc(var(--spacing) * .5);
   }
 
   .pt-1 {

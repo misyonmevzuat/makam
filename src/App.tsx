@@ -249,7 +249,7 @@ export default function App() {
           />
         )}
 
-        {activeSection === 'contact' && <ContactPage onNavigate={handleNavigate} />}
+        {activeSection === 'contact' && <ContactPage />}
 
         {activeSection === 'report' && (
           <ReportQuestionPage

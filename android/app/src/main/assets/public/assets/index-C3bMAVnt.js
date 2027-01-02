@@ -4286,43 +4286,24 @@ async function sendViaResend(input) {
 }
 // src/components/ContactPage.tsx
 var TOPIC_OPTIONS = [
-	"Mevzuat / PDF Güncelleme Talebi",
-	"Yeni Konu veya Test Önerisi",
-	"Kullanım Deneyimi ve Görüş",
-	"Teknik Destek"
+	"Genel Mesaj",
+	"Öneri ve Görüş",
+	"Teknik Destek",
+	"Abonelik ve Ödeme"
 ];
-var CONTACT_STORAGE_KEY = "mulkiye_contact_messages_v1";
-function loadMessages() {
-	try {
-		const raw = localStorage.getItem(CONTACT_STORAGE_KEY);
-		if (!raw) return [];
-		const parsed = JSON.parse(raw);
-		return Array.isArray(parsed) ? parsed : [];
-	} catch {
-		return [];
-	}
-}
-function saveMessages(items) {
-	try {
-		localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(items));
-	} catch {}
-}
-var ContactPage = ({ onNavigate }) => {
+var ContactPage = () => {
 	const [name, setName] = (0, import_react.useState)("");
 	const [replyTo, setReplyTo] = (0, import_react.useState)("");
 	const [topic, setTopic] = (0, import_react.useState)(TOPIC_OPTIONS[0]);
-	const [reference, setReference] = (0, import_react.useState)("");
 	const [message, setMessage] = (0, import_react.useState)("");
 	const [isSending, setIsSending] = (0, import_react.useState)(false);
-	const [deliveryNotice, setDeliveryNotice] = (0, import_react.useState)(null);
-	const [submittedRecord, setSubmittedRecord] = (0, import_react.useState)(null);
-	const [history, setHistory] = (0, import_react.useState)(() => loadMessages());
+	const [result, setResult] = (0, import_react.useState)(null);
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		if (isSending || !name.trim() || !message.trim()) return;
 		setIsSending(true);
+		setResult(null);
 		const trimmedName = name.trim();
-		const trimmedReference = reference.trim();
 		const trimmedMessage = message.trim();
 		const trimmedReplyTo = replyTo.trim();
 		const mailResult = await sendViaResend({
@@ -4331,317 +4312,151 @@ var ContactPage = ({ onNavigate }) => {
 			payload: {
 				name: trimmedName,
 				topic,
-				reference: trimmedReference,
+				reference: "",
 				message: trimmedMessage
 			}
 		});
-		const record = {
-			id: `msg-${Date.now()}`,
-			name: trimmedName,
-			topic,
-			reference: trimmedReference,
-			message: trimmedMessage,
-			createdAtIso: (/* @__PURE__ */ new Date()).toISOString()
-		};
-		const next = [record, ...history].slice(0, 30);
-		setHistory(next);
-		saveMessages(next);
-		setDeliveryNotice({
+		setResult({
 			sent: mailResult.sent,
 			detail: mailResult.error
 		});
-		setSubmittedRecord(record);
 		setIsSending(false);
 	};
 	const handleReset = () => {
 		setName("");
 		setReplyTo("");
 		setTopic(TOPIC_OPTIONS[0]);
-		setReference("");
 		setMessage("");
-		setDeliveryNotice(null);
-		setSubmittedRecord(null);
-	};
-	const handleDeleteRecord = (id) => {
-		const next = history.filter((item) => item.id !== id);
-		setHistory(next);
-		saveMessages(next);
-	};
-	const handleClearAll = () => {
-		setHistory([]);
-		saveMessages([]);
+		setResult(null);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-12 space-y-4",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-center border-b border-slate-200 dark:border-slate-800 pb-3.5 space-y-1",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "font-display text-2xl sm:text-3xl font-bold text-[#0F2942] dark:text-sky-200",
-					children: "Bize Ulaşın"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs sm:text-sm text-slate-500 dark:text-slate-400",
-					children: "Mevzuat güncellemeleri, yeni içerik önerileri ve teknik destek taleplerinizi platform içi formdan iletebilirsiniz"
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-[#F0F7FF] dark:bg-slate-900 border border-sky-200 dark:border-sky-900/70 rounded-xl p-3.5 flex items-start gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
-						className: "w-4 h-4 text-[#0F2942] dark:text-sky-300 shrink-0 mt-0.5",
-						"aria-hidden": "true"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs font-bold text-[#0F2942] dark:text-sky-200",
-							children: "Doğrudan E-posta ve Platform İçi İletişim"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
-							children: "Mesajınız doğrudan yönetici e-posta kutusuna iletilir ve tarayıcı kaydınıza işlenir. Yanıt bekliyorsanız e-posta adresinizi ekleyebilirsiniz."
-						})]
+		className: "max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-12 space-y-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "text-center border-b border-slate-200 dark:border-slate-800 pb-3.5 space-y-1",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "font-display text-2xl sm:text-3xl font-bold text-[#0F2942] dark:text-sky-200",
+				children: "Bize Ulaşın"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs sm:text-sm text-slate-500 dark:text-slate-400",
+				children: "Sorularınız, görüşleriniz veya destek talepleriniz için doğrudan mesaj gönderebilirsiniz"
+			})]
+		}), result?.sent ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 rounded-xl p-5 text-center space-y-3",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
+					className: "w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto",
+					"aria-hidden": "true"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "font-display text-lg font-bold text-[#0F2942] dark:text-sky-200",
+						children: "Mesajınız Gönderildi"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs sm:text-sm text-slate-600 dark:text-slate-300",
+						children: "İletiniz başarıyla tarafımıza ulaştı. En kısa sürede dönüş yapılacaktır."
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-[#F0F7FF] dark:bg-slate-900 border border-sky-200 dark:border-sky-900/70 rounded-xl p-3.5 flex items-start gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, {
-						className: "w-4 h-4 text-[#0F2942] dark:text-sky-300 shrink-0 mt-0.5",
-						"aria-hidden": "true"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1.5 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs font-bold text-[#0F2942] dark:text-sky-200",
-								children: "Hatalı Soru ve Gizlilik Bildirimi"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-600 dark:text-slate-300 leading-relaxed",
-								children: "Belirli bir soru veya şıkla ilgili düzeltme talepleriniz için doğrudan soru bildirim aracını kullanabilirsiniz."
-							}),
-							onNavigate && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-3 pt-0.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onNavigate("report"),
-									className: "inline-flex items-center gap-1 text-xs font-semibold text-[#0F2942] dark:text-sky-300 hover:underline cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, {
-										className: "w-3 h-3",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hatalı Soru Bildir" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onNavigate("privacy"),
-									className: "inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-sky-200 hover:underline cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
-										className: "w-3 h-3",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Gizlilik ve Yasal Uyarı" })]
-								})]
-							})
-						]
-					})]
-				})]
-			}),
-			submittedRecord ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 rounded-xl p-5 text-center space-y-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-						className: "w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto",
-						"aria-hidden": "true"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-lg font-bold text-[#0F2942] dark:text-sky-200",
-							children: deliveryNotice?.sent ? "İletiniz E-posta ile Gönderildi" : "İletiniz Yerel Olarak Kaydedildi"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs sm:text-sm text-slate-600 dark:text-slate-300",
-							children: [
-								submittedRecord.topic,
-								" başlıklı mesajınız not alındı",
-								submittedRecord.reference ? ` (${submittedRecord.reference})` : "",
-								".",
-								" ",
-								deliveryNotice?.sent ? "Mesajınız başarıyla e-posta olarak iletildi." : deliveryNotice?.detail || "Kayıt cihazınıza kaydedildi."
-							]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: handleReset,
-						className: "px-4 py-2 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer",
-						children: "Yeni Mesaj Oluştur"
-					})
-				]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-				onSubmit: handleSubmit,
-				className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "contact-name",
-								className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
-								children: "Ad Soyad veya Rumuz"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "contact-name",
-								type: "text",
-								required: true,
-								value: name,
-								onChange: (e) => setName(e.target.value),
-								placeholder: "Örn. Aday Kaymakam",
-								className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "contact-topic",
-								className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
-								children: "Konu Başlığı"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-								id: "contact-topic",
-								value: topic,
-								onChange: (e) => setTopic(e.target.value),
-								className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400",
-								children: TOPIC_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: opt,
-									children: opt
-								}, opt))
-							})]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "contact-email",
-								className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
-								children: "E-posta Adresiniz (Yanıt İçin - İsteğe Bağlı)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "contact-email",
-								type: "email",
-								value: replyTo,
-								onChange: (e) => setReplyTo(e.target.value),
-								placeholder: "ornek@eposta.com",
-								className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "contact-reference",
-								className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
-								children: "İlgili Kanun / Modül (İsteğe Bağlı)"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "contact-reference",
-								type: "text",
-								value: reference,
-								onChange: (e) => setReference(e.target.value),
-								placeholder: "Örn. 5442 Sayılı İl İdaresi Kanunu, PDF ve Kartlar",
-								className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
-							})]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: handleReset,
+					className: "px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer",
+					children: "Yeni Mesaj Gönder"
+				})
+			]
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+			onSubmit: handleSubmit,
+			className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3.5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "contact-message",
+							htmlFor: "contact-name",
 							className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
-							children: "Mesajınız"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-							id: "contact-message",
-							rows: 4,
+							children: "Ad Soyad"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "contact-name",
+							type: "text",
 							required: true,
-							value: message,
-							onChange: (e) => setMessage(e.target.value),
-							placeholder: "Görüş, öneri veya mevzuat güncelleme talebinizi yazın...",
-							className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400 resize-y"
+							value: name,
+							onChange: (e) => setName(e.target.value),
+							placeholder: "Adınız ve soyadınız",
+							className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
 						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center justify-between gap-2 pt-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] text-slate-500 dark:text-slate-400",
-							children: "İletiniz e-posta olarak gönderilir ve cihazınızdaki kayıt defterine eklenir."
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "submit",
-							disabled: isSending,
-							className: "inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 disabled:opacity-60 rounded-lg transition-colors cursor-pointer",
-							children: [isSending ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-								className: "w-3.5 h-3.5 animate-spin",
-								"aria-hidden": "true"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSending ? "Gönderiliyor..." : "Kaydet ve Gönder" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "contact-topic",
+							className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
+							children: "Konu"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+							id: "contact-topic",
+							value: topic,
+							onChange: (e) => setTopic(e.target.value),
+							className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400",
+							children: TOPIC_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: opt,
+								children: opt
+							}, opt))
 						})]
-					})
-				]
-			}),
-			history.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-						className: "text-sm font-bold text-[#0F2942] dark:text-sky-200",
-						children: [
-							"Gönderilen İletiler (",
-							history.length,
-							")"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-[11px] text-slate-500 dark:text-slate-400",
-						children: "Bu tarayıcıda oluşturduğunuz iletişim kayıtları"
-					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: handleClearAll,
-						className: "text-xs font-medium text-rose-700 dark:text-rose-400 hover:underline cursor-pointer",
-						children: "Tümünü Temizle"
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "divide-y divide-slate-200 dark:divide-slate-800",
-					children: history.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-0.5 min-w-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-[11px] font-medium text-slate-500 dark:text-slate-400",
-									children: [
-										item.topic,
-										item.reference ? ` · ${item.reference}` : "",
-										" ·",
-										" ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono-tabular",
-											children: new Date(item.createdAtIso).toLocaleDateString("tr-TR")
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-semibold text-slate-800 dark:text-slate-100",
-									children: item.name
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line break-words",
-									children: item.message
-								})
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => handleDeleteRecord(item.id),
-							"aria-label": "İletiyi sil",
-							className: "p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							})
-						})]
-					}, item.id))
-				})]
-			})
-		]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "contact-email",
+						className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
+						children: "E-posta Adresiniz (Yanıt İçin · İsteğe Bağlı)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						id: "contact-email",
+						type: "email",
+						value: replyTo,
+						onChange: (e) => setReplyTo(e.target.value),
+						placeholder: "ornek@eposta.com",
+						className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "contact-message",
+						className: "block text-xs font-semibold text-slate-700 dark:text-slate-300",
+						children: "Mesajınız"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+						id: "contact-message",
+						rows: 5,
+						required: true,
+						value: message,
+						onChange: (e) => setMessage(e.target.value),
+						placeholder: "Mesajınızı buraya yazın...",
+						className: "w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:border-[#0F2942] dark:focus:border-sky-400 resize-y"
+					})]
+				}),
+				result && !result.sent && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					role: "status",
+					"aria-live": "polite",
+					className: "rounded-lg border border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200 px-3 py-2 text-xs break-words",
+					children: result.detail || "Mesaj gönderilemedi. Lütfen kısa süre sonra tekrar deneyin."
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex justify-end pt-1",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "submit",
+						disabled: isSending,
+						className: "inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 disabled:opacity-60 rounded-lg transition-colors cursor-pointer",
+						children: [isSending ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
+							className: "w-4 h-4 animate-spin",
+							"aria-hidden": "true"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSending ? "Gönderiliyor..." : "Mesaj Gönder" })]
+					})
+				})
+			]
+		})]
 	});
 };
 // src/components/ExamWorkspace.tsx
@@ -10833,7 +10648,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capgo/native-purchases/dist/esm/index.js
-var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DKC16G4r.js").then((m) => new m.NativePurchasesWeb()), []) });
+var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DSCsXaJq.js").then((m) => new m.NativePurchasesWeb()), []) });
 var PRO_SUBSCRIPTION_ID = "mulkiye_pro_subscription";
 var PRO_BASE_PLAN_ID = "pro-6-aylik";
 var PRO_DURATION_LABEL = "6 Ay";
@@ -12354,7 +12169,7 @@ function App() {
 						onClearHistory: handleClearHistory,
 						onStartExam: handleStartExam
 					}),
-					activeSection === "contact" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactPage, { onNavigate: handleNavigate }),
+					activeSection === "contact" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactPage, {}),
 					activeSection === "report" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReportQuestionPage, {
 						prefilledQuestion: reportedQuestionDraft,
 						hasActiveExam: activeExamConfig !== null,
