@@ -10839,7 +10839,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capgo/native-purchases/dist/esm/index.js
-var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DwT9bEfp.js").then((m) => new m.NativePurchasesWeb()), []) });
+var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-CNifnWuv.js").then((m) => new m.NativePurchasesWeb()), []) });
 var PRO_SUBSCRIPTION_ID = "mulkiye_pro_subscription";
 var PRO_BASE_PLAN_ID = "pro-6-aylik";
 var PRO_DURATION_LABEL = "6 Ay";
@@ -10950,6 +10950,7 @@ async function fetchPlaySubscriptionProduct() {
 				title: chosen.title || "Makama Doğru Pro — 6 Aylık Tam Erişim",
 				description: chosen.description || "6 Aylık Makama Doğru Pro Tam Erişim",
 				priceText: chosen.priceString || "899,00 TL",
+				introPriceText: chosen.introductoryPrice?.priceString ?? null,
 				currencyCode: chosen.currencyCode || "TRY",
 				offerToken: chosen.offerToken,
 				offerId: chosen.offerId ?? null,
@@ -11034,11 +11035,11 @@ async function purchaseProSubscription() {
 	};
 	try {
 		const productLookup = await fetchPlaySubscriptionProduct();
-		if (!productLookup.supported) return {
+		if (!productLookup.supported || !productLookup.product) return {
 			ok: false,
 			active: false,
 			entitlement: null,
-			error: productLookup.error || "Google Play Faturalandırma kullanılamıyor."
+			error: productLookup.error || "Abonelik planı şu anda Google Play üzerinde kullanılamıyor."
 		};
 		const transaction = await NativePurchases.purchaseProduct({
 			productIdentifier: PRO_SUBSCRIPTION_ID,
@@ -11077,17 +11078,80 @@ async function purchaseProSubscription() {
 			error: verified.error
 		};
 	} catch (err) {
-		if ((err && typeof err === "object" && "code" in err ? String(err.code ?? "") : "") === "USER_CANCELED") return {
+		const code = err && typeof err === "object" && "code" in err ? String(err.code ?? "") : "";
+		if (code === "USER_CANCELED") return {
 			ok: false,
 			active: false,
 			entitlement: null,
 			error: "Satın alma işlemi kullanıcı tarafından iptal edildi."
 		};
+		if (code === "PURCHASE_PENDING") return {
+			ok: true,
+			active: false,
+			pending: true,
+			entitlement: null,
+			error: "Ödeme onayı Google Play tarafından bekleniyor. İşlem onaylandığında aboneliğiniz otomatik olarak etkinleşecektir."
+		};
+		if (code === "ITEM_ALREADY_OWNED") return restoreProSubscription();
 		return {
 			ok: false,
 			active: false,
 			entitlement: null,
-			error: err instanceof Error ? err.message : "Google Play satın alma işlemi tamamlanamadı."
+			error: {
+				NETWORK_ERROR: "İnternet bağlantısı hatası. Bağlantınızı kontrol edip tekrar deneyin.",
+				SERVICE_UNAVAILABLE: "Google Play Store hizmetine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin.",
+				SERVICE_TIMEOUT: "Google Play yanıt süresi doldu. Lütfen tekrar deneyin.",
+				SERVICE_DISCONNECTED: "Google Play bağlantısı kesildi. Lütfen tekrar deneyin.",
+				BILLING_UNAVAILABLE: "Bu cihazda veya hesapta Google Play ödemesi kullanılamıyor.",
+				PRODUCT_NOT_FOUND: "Abonelik planı Google Play üzerinde bulunamadı.",
+				ITEM_UNAVAILABLE: "Bu abonelik şu anda bölgenizde veya hesabınızda kullanılamıyor.",
+				DEVELOPER_ERROR: "Google Play yapılandırma hatası oluştu. Lütfen daha sonra tekrar deneyin."
+			}[code] || (err instanceof Error ? err.message : "Google Play satın alma işlemi tamamlanamadı.")
+		};
+	}
+}
+async function restoreProSubscription() {
+	if (!isAndroidNativeBillingPlatform()) {
+		const status = await refreshProStatus();
+		if (status.active) return {
+			ok: true,
+			active: true,
+			entitlement: status.entitlement
+		};
+		return {
+			ok: false,
+			active: false,
+			entitlement: null,
+			error: "Satın alma geri yükleme işlemi Google Play hesabıyla Android cihazda yapılır."
+		};
+	}
+	try {
+		await NativePurchases.restorePurchases();
+		const { purchases } = await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS });
+		const latest = findLatestPurchasedProTransaction(purchases);
+		if (!latest || !latest.purchaseToken) {
+			saveEntitlementToken(null);
+			return {
+				ok: true,
+				active: false,
+				entitlement: null,
+				error: "Bu Google Play hesabında aktif Makama Doğru Pro aboneliği bulunamadı."
+			};
+		}
+		await ensurePurchaseAcknowledged(latest);
+		const verified = await verifyPurchaseTokenOnServer(latest.purchaseToken, latest.productIdentifier);
+		return {
+			ok: verified.ok,
+			active: verified.active,
+			entitlement: verified.entitlement,
+			error: verified.error
+		};
+	} catch (err) {
+		return {
+			ok: false,
+			active: false,
+			entitlement: null,
+			error: err instanceof Error ? err.message : "Abonelik geri yükleme sırasında hata oluştu."
 		};
 	}
 }
@@ -11116,7 +11180,19 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 	const [storeProduct, setStoreProduct] = (0, import_react.useState)(null);
 	const [loadingProduct, setLoadingProduct] = (0, import_react.useState)(false);
 	const [submitting, setSubmitting] = (0, import_react.useState)(false);
+	const [restoring, setRestoring] = (0, import_react.useState)(false);
 	const [feedback, setFeedback] = (0, import_react.useState)(null);
+	(0, import_react.useEffect)(() => {
+		const handleKeyDown = (event) => {
+			if (event.key === "Escape" && !submitting && !restoring) onClose();
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [
+		onClose,
+		restoring,
+		submitting
+	]);
 	(0, import_react.useEffect)(() => {
 		if (!isAndroidNative) return;
 		let cancelled = false;
@@ -11131,7 +11207,10 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 			cancelled = true;
 		};
 	}, [isAndroidNative]);
-	const displayedPrice = storeProduct?.priceText || "899,00 TL";
+	const renewalPrice = storeProduct?.priceText || "899,00 TL";
+	const hasIntroDiscount = Boolean(storeProduct?.introPriceText && storeProduct.introPriceText !== renewalPrice);
+	const displayedPrice = hasIntroDiscount ? storeProduct.introPriceText : renewalPrice;
+	const isBusy = submitting || restoring;
 	const handlePurchase = async () => {
 		setFeedback(null);
 		setSubmitting(true);
@@ -11160,10 +11239,37 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 			setSubmitting(false);
 		}
 	};
+	const handleRestore = async () => {
+		setFeedback(null);
+		setRestoring(true);
+		try {
+			const result = await restoreProSubscription();
+			if (result.active && result.entitlement) {
+				onStatusChange({
+					active: true,
+					entitlement: result.entitlement,
+					serverConfigured: status.serverConfigured,
+					checkedAt: (/* @__PURE__ */ new Date()).toISOString()
+				});
+				setFeedback({
+					type: "success",
+					text: "Mevcut Pro aboneliğiniz başarıyla geri yüklendi."
+				});
+			} else setFeedback({
+				type: result.ok ? "info" : "error",
+				text: result.error || "Bu Google Play hesabında aktif Pro aboneliği bulunamadı."
+			});
+		} finally {
+			setRestoring(false);
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": "Makama Doğru Pro",
+		onClick: (e) => {
+			if (e.target === e.currentTarget && !isBusy) onClose();
+		},
 		className: "fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs px-3 sm:px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))] flex items-center justify-center overflow-hidden",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-md max-h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col",
@@ -11180,9 +11286,10 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
+					disabled: isBusy,
 					onClick: onClose,
 					"aria-label": "Kapat",
-					className: "p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0",
+					className: "p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-50 transition-colors cursor-pointer shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -11234,7 +11341,7 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 								children: [PRO_DURATION_LABEL, "lık Tam Erişim"]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-500 dark:text-slate-400 break-words",
-								children: "İstediğiniz zaman iptal edilebilir"
+								children: hasIntroDiscount ? `Sonraki dönem: ${renewalPrice} / ${PRO_DURATION_LABEL}` : "İstediğiniz zaman iptal edilebilir"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-lg sm:text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0",
@@ -11261,23 +11368,52 @@ var ProSubscriptionModal = ({ status, reasonHint, onStatusChange, onClose }) => 
 						})]
 					}),
 					feedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						role: "status",
+						"aria-live": "polite",
 						className: `rounded-xl border px-3.5 py-2.5 text-xs break-words ${feedback.type === "error" ? "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200" : feedback.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200" : "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200"}`,
 						children: feedback.text
 					}),
-					!status.active && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						disabled: submitting,
-						onClick: () => {
-							handlePurchase();
-						},
-						className: "w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, {
-							className: "w-4 h-4 shrink-0",
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "break-words",
-							children: submitting ? "İşlem Yapılıyor..." : `${displayedPrice} / 6 Ay — Pro Al`
-						})]
+					!status.active && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: isBusy,
+								onClick: () => {
+									handlePurchase();
+								},
+								className: "w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, {
+									className: "w-4 h-4 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "break-words",
+									children: submitting ? "İşlem Yapılıyor..." : `${displayedPrice} / 6 Ay — Pro Al`
+								})]
+							}),
+							isAndroidNative && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: isBusy,
+									onClick: () => {
+										handleRestore();
+									},
+									className: "text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-sky-200 underline underline-offset-2 disabled:opacity-50 cursor-pointer",
+									children: restoring ? "Kontrol ediliyor..." : "Satın alımı geri yükle"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 text-center break-words",
+								children: [
+									"Abonelik, dönem bitiminden önce iptal edilmediği sürece Google Play hesabınızdan ",
+									"6 Ay",
+									"da bir (",
+									renewalPrice,
+									") otomatik yenilenir. İstediğiniz zaman Google Play > Abonelikler menüsünden iptal edebilirsiniz."
+								]
+							})
+						]
 					})
 				]
 			})]

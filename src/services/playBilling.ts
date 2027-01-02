@@ -55,6 +55,7 @@ export interface StoreProductInfo {
   title: string;
   description: string;
   priceText: string;
+  introPriceText?: string | null;
   currencyCode: string;
   offerToken?: string;
   offerId?: string | null;
@@ -228,6 +229,7 @@ export async function fetchPlaySubscriptionProduct(): Promise<{
         title: chosen.title || PRO_DISPLAY_NAME,
         description: chosen.description || '6 Aylık Makama Doğru Pro Tam Erişim',
         priceText: chosen.priceString || PRO_DEFAULT_PRICE_TEXT,
+        introPriceText: chosen.introductoryPrice?.priceString ?? null,
         currencyCode: chosen.currencyCode || 'TRY',
         offerToken: chosen.offerToken,
         offerId: chosen.offerId ?? null,
@@ -366,12 +368,14 @@ export async function purchaseProSubscription(): Promise<{
 
   try {
     const productLookup = await fetchPlaySubscriptionProduct();
-    if (!productLookup.supported) {
+    if (!productLookup.supported || !productLookup.product) {
       return {
         ok: false,
         active: false,
         entitlement: null,
-        error: productLookup.error || 'Google Play Faturalandırma kullanılamıyor.',
+        error:
+          productLookup.error ||
+          'Abonelik planı şu anda Google Play üzerinde kullanılamıyor.',
       };
     }
 
@@ -445,14 +449,38 @@ export async function purchaseProSubscription(): Promise<{
         error: 'Satın alma işlemi kullanıcı tarafından iptal edildi.',
       };
     }
+    if (code === 'PURCHASE_PENDING') {
+      return {
+        ok: true,
+        active: false,
+        pending: true,
+        entitlement: null,
+        error:
+          'Ödeme onayı Google Play tarafından bekleniyor. İşlem onaylandığında aboneliğiniz otomatik olarak etkinleşecektir.',
+      };
+    }
+    if (code === 'ITEM_ALREADY_OWNED') {
+      return restoreProSubscription();
+    }
+    const friendlyByCode: Record<string, string> = {
+      NETWORK_ERROR: 'İnternet bağlantısı hatası. Bağlantınızı kontrol edip tekrar deneyin.',
+      SERVICE_UNAVAILABLE: 'Google Play Store hizmetine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin.',
+      SERVICE_TIMEOUT: 'Google Play yanıt süresi doldu. Lütfen tekrar deneyin.',
+      SERVICE_DISCONNECTED: 'Google Play bağlantısı kesildi. Lütfen tekrar deneyin.',
+      BILLING_UNAVAILABLE: 'Bu cihazda veya hesapta Google Play ödemesi kullanılamıyor.',
+      PRODUCT_NOT_FOUND: 'Abonelik planı Google Play üzerinde bulunamadı.',
+      ITEM_UNAVAILABLE: 'Bu abonelik şu anda bölgenizde veya hesabınızda kullanılamıyor.',
+      DEVELOPER_ERROR: 'Google Play yapılandırma hatası oluştu. Lütfen daha sonra tekrar deneyin.',
+    };
     return {
       ok: false,
       active: false,
       entitlement: null,
       error:
-        err instanceof Error
+        friendlyByCode[code] ||
+        (err instanceof Error
           ? err.message
-          : 'Google Play satın alma işlemi tamamlanamadı.',
+          : 'Google Play satın alma işlemi tamamlanamadı.'),
     };
   }
 }

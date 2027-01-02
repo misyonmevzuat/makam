@@ -10,7 +10,7 @@ export const PRO_FALLBACK_PRICE_TEXT = '899,00 TL';
 export const PRO_DURATION_LABEL = '6 Ay';
 
 const ANDROID_PUBLISHER_SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
-const PURCHASE_TOKEN_RE = /^[A-Za-z0-9._:-]{16,512}$/;
+const PURCHASE_TOKEN_RE = /^[A-Za-z0-9._:+/=-]{16,2048}$/;
 
 export type PlaySubscriptionState =
   | 'SUBSCRIPTION_STATE_UNSPECIFIED'
@@ -455,6 +455,11 @@ export async function verifyAndAcknowledgeSubscription(params: {
       });
       if (ackResp.ok || ackResp.status === 204) {
         acknowledged = true;
+      } else if (ackResp.status === 400) {
+        const ackErrText = await ackResp.text().catch(() => '');
+        if (/already\s+acknowledged/i.test(ackErrText)) {
+          acknowledged = true;
+        }
       }
     }
 

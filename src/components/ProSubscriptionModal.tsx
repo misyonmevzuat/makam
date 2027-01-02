@@ -7,6 +7,7 @@ import {
   PRO_DEFAULT_PRICE_TEXT,
   PRO_DURATION_LABEL,
   purchaseProSubscription,
+  restoreProSubscription,
   type ProStatusSnapshot,
   type StoreProductInfo,
 } from '../services/playBilling';
@@ -46,10 +47,21 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
   const [storeProduct, setStoreProduct] = useState<StoreProductInfo | null>(null);
   const [loadingProduct, setLoadingProduct] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [restoring, setRestoring] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: 'error' | 'info' | 'success';
     text: string;
   } | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !submitting && !restoring) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose, restoring, submitting]);
 
   useEffect(() => {
     if (!isAndroidNative) return;
@@ -70,7 +82,15 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
     };
   }, [isAndroidNative]);
 
-  const displayedPrice = storeProduct?.priceText || PRO_DEFAULT_PRICE_TEXT;
+  const renewalPrice = storeProduct?.priceText || PRO_DEFAULT_PRICE_TEXT;
+  const hasIntroDiscount = Boolean(
+    storeProduct?.introPriceText && storeProduct.introPriceText !== renewalPrice
+  );
+  const displayedPrice = hasIntroDiscount
+    ? storeProduct!.introPriceText!
+    : renewalPrice;
+
+  const isBusy = submitting || restoring;
 
   const handlePurchase = async () => {
     setFeedback(null);
@@ -106,11 +126,45 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
     }
   };
 
+  const handleRestore = async () => {
+    setFeedback(null);
+    setRestoring(true);
+    try {
+      const result = await restoreProSubscription();
+      if (result.active && result.entitlement) {
+        onStatusChange({
+          active: true,
+          entitlement: result.entitlement,
+          serverConfigured: status.serverConfigured,
+          checkedAt: new Date().toISOString(),
+        });
+        setFeedback({
+          type: 'success',
+          text: 'Mevcut Pro aboneliğiniz başarıyla geri yüklendi.',
+        });
+      } else {
+        setFeedback({
+          type: result.ok ? 'info' : 'error',
+          text:
+            result.error ||
+            'Bu Google Play hesabında aktif Pro aboneliği bulunamadı.',
+        });
+      }
+    } finally {
+      setRestoring(false);
+    }
+  };
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Makama Doğru Pro"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !isBusy) {
+          onClose();
+        }
+      }}
       className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs px-3 sm:px-4 pt-[max(1rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))] flex items-center justify-center overflow-hidden"
     >
       <div className="w-full max-w-md max-h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col">
@@ -123,9 +177,10 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
           </div>
           <button
             type="button"
+            disabled={isBusy}
             onClick={onClose}
             aria-label="Kapat"
-            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -170,7 +225,9 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
                   {PRO_DURATION_LABEL}lık Tam Erişim
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 break-words">
-                  İstediğiniz zaman iptal edilebilir
+                  {hasIntroDiscount
+                    ? `Sonraki dönem: ${renewalPrice} / ${PRO_DURATION_LABEL}`
+                    : 'İstediğiniz zaman iptal edilebilir'}
                 </p>
               </div>
               <p className="text-lg sm:text-xl font-bold font-mono-tabular text-[#0F2942] dark:text-sky-200 whitespace-nowrap shrink-0">
@@ -198,6 +255,8 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
 
           {feedback && (
             <div
+              role="status"
+              aria-live="polite"
               className={`rounded-xl border px-3.5 py-2.5 text-xs break-words ${
                 feedback.type === 'error'
                   ? 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200'
@@ -211,21 +270,45 @@ export const ProSubscriptionModal: React.FC<ProSubscriptionModalProps> = ({
           )}
 
           {!status.active && (
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => {
-                void handlePurchase();
-              }}
-              className="w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer"
-            >
-              <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="break-words">
-                {submitting
-                  ? 'İşlem Yapılıyor...'
-                  : `${displayedPrice} / ${PRO_DURATION_LABEL} — Pro Al`}
-              </span>
-            </button>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                disabled={isBusy}
+                onClick={() => {
+                  void handlePurchase();
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-3 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] dark:bg-sky-600 dark:hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-colors cursor-pointer"
+              >
+                <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="break-words">
+                  {submitting
+                    ? 'İşlem Yapılıyor...'
+                    : `${displayedPrice} / ${PRO_DURATION_LABEL} — Pro Al`}
+                </span>
+              </button>
+
+              {isAndroidNative && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={() => {
+                      void handleRestore();
+                    }}
+                    className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-sky-200 underline underline-offset-2 disabled:opacity-50 cursor-pointer"
+                  >
+                    {restoring ? 'Kontrol ediliyor...' : 'Satın alımı geri yükle'}
+                  </button>
+                </div>
+              )}
+
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 text-center break-words">
+                Abonelik, dönem bitiminden önce iptal edilmediği sürece Google Play
+                hesabınızdan {PRO_DURATION_LABEL}da bir ({renewalPrice}) otomatik yenilenir.
+                İstediğiniz zaman Google Play &gt; Abonelikler menüsünden iptal
+                edebilirsiniz.
+              </p>
+            </div>
           )}
         </div>
       </div>
