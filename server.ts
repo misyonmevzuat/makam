@@ -569,6 +569,30 @@ async function startServer() {
     }
   });
 
+  app.use((req: Request, res: Response, next) => {
+    if (req.path.toLowerCase().endsWith('.pdf')) {
+      const fetchMode = String(req.headers['sec-fetch-mode'] ?? '').toLowerCase();
+      const fetchDest = String(req.headers['sec-fetch-dest'] ?? '').toLowerCase();
+      const isDirectOpen =
+        fetchMode === 'navigate' ||
+        fetchDest === 'document' ||
+        fetchDest === 'iframe' ||
+        fetchDest === 'embed' ||
+        fetchDest === 'object';
+      if (isDirectOpen) {
+        res
+          .status(403)
+          .type('text/plain; charset=utf-8')
+          .send('PDF indirme ve doğrudan açma devre dışı bırakılmıştır.');
+        return;
+      }
+      res.setHeader('Content-Disposition', 'inline');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    next();
+  });
+
   if (IS_PRODUCTION) {
     const distDir = path.resolve(__dirname, 'dist');
     const indexHtml = path.join(distDir, 'index.html');

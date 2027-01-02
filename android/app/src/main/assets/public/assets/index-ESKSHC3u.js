@@ -411,26 +411,6 @@ var Database = createLucideIcon("database", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Download = createLucideIcon("download", [
-	["path", {
-		d: "M12 15V3",
-		key: "m9g1x1"
-	}],
-	["path", {
-		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-		key: "ih7n3h"
-	}],
-	["path", {
-		d: "m7 10 5 5 5-5",
-		key: "brsn70"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var ExternalLink = createLucideIcon("external-link", [
 	["path", {
 		d: "M15 3h6v6",
@@ -8020,7 +8000,7 @@ var LawCard = ({ pdf, isSelected, activeMode, onSelectMode, onStartExam }) => {
 							className: "w-3.5 h-3.5 shrink-0",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"Detaylı Özeti Oku (",
+							"İpuçlarını Oku (",
 							lawDetail.detailedPoints.length,
 							" Bölüm)"
 						] })]
@@ -8034,7 +8014,7 @@ var LawCard = ({ pdf, isSelected, activeMode, onSelectMode, onStartExam }) => {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, {
 								className: "w-3.5 h-3.5 shrink-0 text-sky-700 dark:text-sky-400",
 								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cardsCount > 0 ? `Kartlar (${cardsCount})` : `Özet (${lawDetail.detailedPoints.length})` })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cardsCount > 0 ? `Kartlar (${cardsCount})` : `İpucu (${lawDetail.detailedPoints.length})` })]
 						}), onStartExam ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onStartExam({
@@ -8063,27 +8043,14 @@ var LawCard = ({ pdf, isSelected, activeMode, onSelectMode, onStartExam }) => {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: pdf.kind })]
 						})]
 					}),
-					pdf.hasPdf !== false && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => onSelectMode(pdf, "pdf"),
-							className: "flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
-								className: "w-4 h-4 shrink-0",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "PDF Oku" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							href: pdf.path,
-							download: `${pdf.code}-${pdf.title}.pdf`,
-							"aria-label": `${pdf.code} PDF İndir`,
-							title: "PDF İndir",
-							className: "inline-flex items-center justify-center p-2 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 text-[#0F2942] dark:text-sky-200 rounded-lg transition-colors shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							})
-						})]
+					pdf.hasPdf !== false && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => onSelectMode(pdf, "pdf"),
+						className: "w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
+							className: "w-4 h-4 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "PDF Oku" })]
 					})
 				]
 			})
@@ -8107,7 +8074,7 @@ var LawSummaryPanel = ({ pdf, onSwitchMode }) => {
 						subject.name,
 						" · ",
 						pdf.kind,
-						" · Sınav Özeti"
+						" · Sınav İpucu"
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "font-display text-base sm:text-lg font-bold text-[#0F2942] dark:text-sky-200 truncate",
@@ -8127,7 +8094,7 @@ var LawSummaryPanel = ({ pdf, onSwitchMode }) => {
 						cardsCount,
 						")"
 					] })]
-				}), pdf.hasPdf !== false && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				}), pdf.hasPdf !== false && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onSwitchMode("pdf"),
 					className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 cursor-pointer",
@@ -8135,16 +8102,7 @@ var LawSummaryPanel = ({ pdf, onSwitchMode }) => {
 						className: "w-3.5 h-3.5",
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "PDF Oku" })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: pdf.path,
-					download: `${pdf.code}-${pdf.title}.pdf`,
-					"aria-label": `${pdf.code} PDF İndir`,
-					className: "inline-flex items-center justify-center p-1.5 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[#0F2942] dark:text-sky-200 rounded-lg hover:bg-sky-50 dark:hover:bg-slate-700",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-						className: "w-4 h-4",
-						"aria-hidden": "true"
-					})
-				})] })]
+				})]
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "p-4 space-y-3.5",
@@ -8177,7 +8135,7 @@ var LawSummaryPanel = ({ pdf, onSwitchMode }) => {
 							className: "w-4 h-4 text-sky-700 dark:text-sky-400",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"Detaylı Sınav Özeti (",
+							"Detaylı Sınav İpuçları (",
 							detail.detailedPoints.length,
 							" Bölüm)"
 						] })]
@@ -8296,7 +8254,6 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 	const [defaultAspectRatio, setDefaultAspectRatio] = (0, import_react.useState)(1.414);
 	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
-	const [blobUrl, setBlobUrl] = (0, import_react.useState)(null);
 	const [isExpanded, setIsExpanded] = (0, import_react.useState)(false);
 	const [searchTerm, setSearchTerm] = (0, import_react.useState)("");
 	const [isSearching, setIsSearching] = (0, import_react.useState)(false);
@@ -8318,7 +8275,6 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 	(0, import_react.useEffect)(() => {
 		let cancelled = false;
 		let activeTask = null;
-		let createdBlobUrl = null;
 		setIsLoading(true);
 		setErrorMsg(null);
 		setPdfDoc(null);
@@ -8334,9 +8290,6 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 				if (!res.ok) throw new Error(`HTTP ${res.status}`);
 				const buffer = await res.arrayBuffer();
 				if (cancelled) return;
-				const blob = new Blob([buffer], { type: "application/pdf" });
-				createdBlobUrl = URL.createObjectURL(blob);
-				setBlobUrl(createdBlobUrl);
 				const loadingTask = getDocument({ data: new Uint8Array(buffer) });
 				activeTask = loadingTask;
 				const doc = await loadingTask.promise;
@@ -8363,8 +8316,6 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 		return () => {
 			cancelled = true;
 			if (activeTask) activeTask.destroy().catch(() => void 0);
-			if (createdBlobUrl) URL.revokeObjectURL(createdBlobUrl);
-			setBlobUrl(null);
 		};
 	}, [pdf.path]);
 	const registerPageRef = (0, import_react.useCallback)((pageNumber, el) => {
@@ -8425,7 +8376,9 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 		if (mouseDragRef.current?.pointerId === e.pointerId) mouseDragRef.current = null;
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: isExpanded ? "fixed inset-3 z-50 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col",
+		onContextMenu: (e) => e.preventDefault(),
+		onDragStart: (e) => e.preventDefault(),
+		className: isExpanded ? "fixed inset-3 z-50 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden select-none" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col select-none",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-[#F0F7FF] dark:bg-slate-800/80 flex items-center justify-between gap-2",
@@ -8438,49 +8391,32 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1.5 shrink-0",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setIsExpanded((v) => !v),
-							className: "inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-[#0F2942] dark:text-sky-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer",
-							title: isExpanded ? "Küçült" : "Tam Ekran",
-							children: [isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "hidden sm:inline",
-								children: isExpanded ? "Küçült" : "Genişlet"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-							href: blobUrl ?? pdf.path,
-							download: `${pdf.code}-${pdf.title}.pdf`,
-							"aria-label": "PDF İndir",
-							title: "PDF İndir",
-							className: "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors whitespace-nowrap",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "hidden sm:inline",
-								children: "İndir"
-							})]
-						}),
-						onClose && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onClose,
-							"aria-label": "PDF okuyucuyu kapat",
-							title: "Kapat",
-							className: "inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700 transition-colors cursor-pointer shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							})
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setIsExpanded((v) => !v),
+						className: "inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-[#0F2942] dark:text-sky-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer",
+						title: isExpanded ? "Küçült" : "Tam Ekran",
+						children: [isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "hidden sm:inline",
+							children: isExpanded ? "Küçült" : "Genişlet"
+						})]
+					}), onClose && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "PDF okuyucuyu kapat",
+						title: "Kapat",
+						className: "inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700 transition-colors cursor-pointer shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
 						})
-					]
+					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -8561,18 +8497,13 @@ var PdfViewer = ({ pdf, heightClassName = "h-[520px] sm:h-[660px]", onClose }) =
 						})]
 					}),
 					errorMsg && !isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "h-full flex flex-col items-center justify-center gap-3 text-center p-6",
+						className: "h-full flex flex-col items-center justify-center gap-2 text-center p-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-sm font-medium text-rose-700 dark:text-rose-400",
 							children: errorMsg
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-							href: pdf.path,
-							download: `${pdf.code}-${pdf.title}.pdf`,
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "PDF Dosyasını İndir" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-500 dark:text-slate-400",
+							children: "Lütfen internet bağlantınızı kontrol edip belgeyi yeniden açın."
 						})]
 					}),
 					!isLoading && !errorMsg && pdfDoc && Array.from({ length: numPages }, (_, i) => i + 1).map((pageNum) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PdfPageCanvas, {
@@ -9795,7 +9726,7 @@ var SECTIONS = [
 		number: "01",
 		icon: ShieldCheck,
 		title: "Gizlilik Politikası ve Kişisel Verilerin İşlenmemesi",
-		paragraphs: ["Makama Doğru, kullanıcılarından zorunlu üyelik oluşturmasını veya kimlik numarası paylaşmasını talep etmez. Platform üzerindeki ders özetleri, soru havuzu ve analiz araçları doğrudan tarayıcı üzerinden çalışır.", "Bize Ulaşın veya Hatalı Soru Bildir formları üzerinden gönderilen mesajlar yalnızca talebinizi iletmek amacıyla e-posta bildirimi olarak işlenir ve kendi cihazınızdaki kayıt defterinde saklanır; üçüncü taraf reklam ağlarıyla paylaşılmaz."]
+		paragraphs: ["Makama Doğru, kullanıcılarından zorunlu üyelik oluşturmasını veya kimlik numarası paylaşmasını talep etmez. Platform üzerindeki ders ipuçları, soru havuzu ve analiz araçları doğrudan tarayıcı üzerinden çalışır.", "Bize Ulaşın veya Hatalı Soru Bildir formları üzerinden gönderilen mesajlar yalnızca talebinizi iletmek amacıyla e-posta bildirimi olarak işlenir ve kendi cihazınızdaki kayıt defterinde saklanır; üçüncü taraf reklam ağlarıyla paylaşılmaz."]
 	},
 	{
 		number: "02",
@@ -9807,13 +9738,13 @@ var SECTIONS = [
 		number: "03",
 		icon: Scale,
 		title: "Yasal Uyarı ve Eğitim Amaçlı Kullanım Sınırı",
-		paragraphs: ["Platformdaki konu özetleri, karşılaştırmalı tablolar ve test soruları Kaymakamlık Sınavı hazırlık sürecine akademik destek sunmak amacıyla derlenmiştir. İçerikler resmî kurum görüşü, idari yorum veya hukuki danışmanlık niteliği taşımaz.", "Kanunlar, Cumhurbaşkanlığı Kararnameleri ve TBMM İçtüzüğü hükümlerinde zaman içinde Resmî Gazete ile yürürlüğe giren değişiklikler olabileceği için bağlayıcı mevzuat metinlerinde her zaman T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi ve Resmî Gazete esas alınmalıdır."]
+		paragraphs: ["Platformdaki konu ipuçları, karşılaştırmalı tablolar ve test soruları Kaymakamlık Sınavı hazırlık sürecine akademik destek sunmak amacıyla derlenmiştir. İçerikler resmî kurum görüşü, idari yorum veya hukuki danışmanlık niteliği taşımaz.", "Kanunlar, Cumhurbaşkanlığı Kararnameleri ve TBMM İçtüzüğü hükümlerinde zaman içinde Resmî Gazete ile yürürlüğe giren değişiklikler olabileceği için bağlayıcı mevzuat metinlerinde her zaman T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi ve Resmî Gazete esas alınmalıdır."]
 	},
 	{
 		number: "04",
 		icon: BookOpen,
 		title: "Fikri Mülkiyet ve Kaynakça İlkeleri",
-		paragraphs: ["Anayasa, kanun, kanun hükmünde kararname ve Cumhurbaşkanlığı Kararnamelerinin resmî metinleri kamuya açık mevzuat kaynağıdır. Platformda yer alan özgün soru kurguları, maddesel açıklamalar, ders özetleri ve arayüz tasarımı ise eğitim amaçlı derlenmiştir; ticari amaçla izinsiz çoğaltılamaz.", "Herhangi bir soruda mevzuat güncellemesi, yazım hatası veya cevap anahtarı uyumsuzluğu tespit etmeniz durumunda Hatalı Soru Bildir sayfası üzerinden kayıt oluşturabilirsiniz."]
+		paragraphs: ["Anayasa, kanun, kanun hükmünde kararname ve Cumhurbaşkanlığı Kararnamelerinin resmî metinleri kamuya açık mevzuat kaynağıdır. Platformda yer alan özgün soru kurguları, maddesel açıklamalar, ders ipuçları ve arayüz tasarımı ise eğitim amaçlı derlenmiştir; ticari amaçla izinsiz çoğaltılamaz.", "Herhangi bir soruda mevzuat güncellemesi, yazım hatası veya cevap anahtarı uyumsuzluğu tespit etmeniz durumunda Hatalı Soru Bildir sayfası üzerinden kayıt oluşturabilirsiniz."]
 	}
 ];
 var PrivacyLegalPage = ({ onNavigate }) => {
@@ -10648,7 +10579,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capgo/native-purchases/dist/esm/index.js
-var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-DSCsXaJq.js").then((m) => new m.NativePurchasesWeb()), []) });
+var NativePurchases = registerPlugin("NativePurchases", { web: () => __vitePreload(() => import("./web-BnnLy2jc.js").then((m) => new m.NativePurchasesWeb()), []) });
 var PRO_SUBSCRIPTION_ID = "mulkiye_pro_subscription";
 var PRO_BASE_PLAN_ID = "pro-6-aylik";
 var PRO_DURATION_LABEL = "6 Ay";
@@ -10971,7 +10902,7 @@ async function openPlaySubscriptionManagement() {
 var PRO_BENEFITS = [
 	"20 Özgün Tam Kaymakamlık Denemesi (Deneme 2–20 · 120 Soru)",
 	"Tüm kanunlar, iktisat ve GYGK derslerindeki tüm test paketleri (Test 02 ve devamı)",
-	"Güncel 2027 mevzuat özetleri, PDF kanun kitaplığı ve soru-cevap kartları",
+	"Güncel 2027 mevzuat ipuçları, PDF kanun kitaplığı ve soru-cevap kartları",
 	"Sınırsız Performans & Net Analizi ve Kişisel Yanlış Soru Defteri"
 ];
 function formatDateTr(iso) {
@@ -12043,6 +11974,47 @@ function App() {
 			localStorage.setItem(DARK_MODE_STORAGE_KEY, String(isDark));
 		} catch {}
 	}, [isDark]);
+	(0, import_react.useEffect)(() => {
+		const isEditable = (target) => {
+			if (!(target instanceof HTMLElement)) return false;
+			const tag = target.tagName;
+			return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
+		};
+		const handleContextMenu = (e) => {
+			if (!isEditable(e.target)) e.preventDefault();
+		};
+		const handleCopyOrCut = (e) => {
+			if (!isEditable(e.target)) e.preventDefault();
+		};
+		const handleDragStart = (e) => {
+			if (!isEditable(e.target)) e.preventDefault();
+		};
+		const handleKeyDown = (e) => {
+			const key = e.key.toLowerCase();
+			if (e.key === "PrintScreen") {
+				e.preventDefault();
+				if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") navigator.clipboard.writeText("").catch(() => void 0);
+				return;
+			}
+			if ((e.ctrlKey || e.metaKey) && (key === "p" || key === "s" || key === "u")) {
+				e.preventDefault();
+				return;
+			}
+			if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === "s") e.preventDefault();
+		};
+		document.addEventListener("contextmenu", handleContextMenu);
+		document.addEventListener("copy", handleCopyOrCut);
+		document.addEventListener("cut", handleCopyOrCut);
+		document.addEventListener("dragstart", handleDragStart);
+		window.addEventListener("keydown", handleKeyDown, { capture: true });
+		return () => {
+			document.removeEventListener("contextmenu", handleContextMenu);
+			document.removeEventListener("copy", handleCopyOrCut);
+			document.removeEventListener("cut", handleCopyOrCut);
+			document.removeEventListener("dragstart", handleDragStart);
+			window.removeEventListener("keydown", handleKeyDown, { capture: true });
+		};
+	}, []);
 	const handleNavigate = (section) => {
 		setActiveSection(section);
 		if (section === "legislation") {
@@ -12189,59 +12161,72 @@ function App() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
 				className: "bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400",
+					className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 text-xs text-slate-500 dark:text-slate-400",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: "/assets/logo-emblem.png",
-							alt: "Makama Doğru logosu",
-							className: "w-9 h-9 rounded-full object-contain shrink-0"
+						className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: "/assets/logo-emblem.png",
+								alt: "Makama Doğru logosu",
+								className: "w-9 h-9 rounded-full object-contain shrink-0"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-0.5 min-w-0 break-words",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "font-semibold text-slate-700 dark:text-slate-200",
+									children: "Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "38 Genel Yetenek ve Genel Kültür · 82 Alan Bilgisi · Toplam 120 Soru" })]
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-0.5 min-w-0 break-words",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "font-semibold text-slate-700 dark:text-slate-200",
-								children: "Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "38 Genel Yetenek ve Genel Kültür · 82 Alan Bilgisi · Toplam 120 Soru" })]
+							className: "flex flex-wrap items-center gap-x-5 gap-y-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("overview"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "Ana Sayfa"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("legislation"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "PDF ve Kartlar"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("analytics"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "Analiz ve Tekrar"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("report"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "Hatalı Soru Bildir"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("privacy"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "Gizlilik ve Yasal Uyarı"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleNavigate("contact"),
+									className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
+									children: "Bize Ulaşın"
+								})
+							]
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-x-5 gap-y-2",
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "pt-3 border-t border-slate-200/80 dark:border-slate-800 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 break-words",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("overview"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "Ana Sayfa"
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+								className: "font-semibold text-slate-600 dark:text-slate-300",
+								children: "Yasal Uyarı:"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("legislation"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "PDF ve Kartlar"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("analytics"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "Analiz ve Tekrar"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("report"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "Hatalı Soru Bildir"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("privacy"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "Gizlilik ve Yasal Uyarı"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => handleNavigate("contact"),
-								className: "hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap",
-								children: "Bize Ulaşın"
-							})
+							" ",
+							"Makama Doğru bağımsız bir bireysel çalışma ve eğitim ortamıdır; T.C. İçişleri Bakanlığı, ÖSYM veya herhangi bir resmî devlet kurumuyla hiçbir bağı, ortaklığı ya da temsili yoktur. Mevzuat metinlerinin güncel ve bağlayıcı hâli için Resmî Gazete ve Cumhurbaşkanlığı Mevzuat Bilgi Sistemi esas alınmalıdır."
 						]
 					})]
 				})

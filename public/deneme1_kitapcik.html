@@ -101,22 +101,19 @@
     .print-btn:hover {
       background: #1d4ed8;
     }
-    @media print {
-      .print-btn { display: none; }
-      body { padding: 0; }
+    body {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
-      .question { page-break-inside: avoid; break-inside: avoid; margin-bottom: 25px; }
+    .question { page-break-inside: avoid; break-inside: avoid; margin-bottom: 25px; }
     .section-title { page-break-after: avoid; break-after: avoid; }
     @media print {
-      body { margin: 15mm; padding: 0; background: #fff; }
-      .print-btn { display: none !important; }
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { display: none !important; visibility: hidden !important; }
     }
   </style>
 </head>
-<body>
-
-  <button class="print-btn" onclick="window.print()">🖨️ PDF / Yazdır</button>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
 
   <div class="header">
     <h1>İçişleri Bakanlığı Kaymakamlık Adaylığı Giriş Sınavı</h1>

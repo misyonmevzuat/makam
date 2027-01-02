@@ -95,6 +95,64 @@ export default function App() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    const isEditable = (target: EventTarget | null): boolean => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+    };
+
+    const handleContextMenu = (e: MouseEvent) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleCopyOrCut = (e: ClipboardEvent) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleDragStart = (e: DragEvent) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if (e.key === 'PrintScreen') {
+        e.preventDefault();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText('').catch(() => undefined);
+        }
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && (key === 'p' || key === 's' || key === 'u')) {
+        e.preventDefault();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 's') {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('copy', handleCopyOrCut);
+    document.addEventListener('cut', handleCopyOrCut);
+    document.addEventListener('dragstart', handleDragStart);
+    window.addEventListener('keydown', handleKeyDown, { capture: true });
+
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu);
+      document.removeEventListener('copy', handleCopyOrCut);
+      document.removeEventListener('cut', handleCopyOrCut);
+      document.removeEventListener('dragstart', handleDragStart);
+      window.removeEventListener('keydown', handleKeyDown, { capture: true });
+    };
+  }, []);
+
   const handleNavigate = (section: AppSection) => {
     setActiveSection(section);
     if (section === 'legislation') {
@@ -268,64 +326,76 @@ export default function App() {
       </div>
 
       <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src="/assets/logo-emblem.png"
-              alt="Makama Doğru logosu"
-              className="w-9 h-9 rounded-full object-contain shrink-0"
-            />
-            <div className="space-y-0.5 min-w-0 break-words">
-              <p className="font-semibold text-slate-700 dark:text-slate-200">
-                Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu
-              </p>
-              <p>38 Genel Yetenek ve Genel Kültür · 82 Alan Bilgisi · Toplam 120 Soru</p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src="/assets/logo-emblem.png"
+                alt="Makama Doğru logosu"
+                className="w-9 h-9 rounded-full object-contain shrink-0"
+              />
+              <div className="space-y-0.5 min-w-0 break-words">
+                <p className="font-semibold text-slate-700 dark:text-slate-200">
+                  Makama Doğru · Kaymakamlık Sınavı Hazırlık Platformu
+                </p>
+                <p>38 Genel Yetenek ve Genel Kültür · 82 Alan Bilgisi · Toplam 120 Soru</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={() => handleNavigate('overview')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                Ana Sayfa
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('legislation')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                PDF ve Kartlar
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('analytics')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                Analiz ve Tekrar
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('report')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                Hatalı Soru Bildir
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('privacy')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                Gizlilik ve Yasal Uyarı
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('contact')}
+                className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              >
+                Bize Ulaşın
+              </button>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <button
-              type="button"
-              onClick={() => handleNavigate('overview')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              Ana Sayfa
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('legislation')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              PDF ve Kartlar
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('analytics')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              Analiz ve Tekrar
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('report')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              Hatalı Soru Bildir
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('privacy')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              Gizlilik ve Yasal Uyarı
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('contact')}
-              className="hover:text-slate-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
-            >
-              Bize Ulaşın
-            </button>
-          </div>
+
+          <p className="pt-3 border-t border-slate-200/80 dark:border-slate-800 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 break-words">
+            <strong className="font-semibold text-slate-600 dark:text-slate-300">
+              Yasal Uyarı:
+            </strong>{' '}
+            Makama Doğru bağımsız bir bireysel çalışma ve eğitim ortamıdır; T.C. İçişleri
+            Bakanlığı, ÖSYM veya herhangi bir resmî devlet kurumuyla hiçbir bağı, ortaklığı
+            ya da temsili yoktur. Mevzuat metinlerinin güncel ve bağlayıcı hâli için Resmî
+            Gazete ve Cumhurbaşkanlığı Mevzuat Bilgi Sistemi esas alınmalıdır.
+          </p>
         </div>
       </footer>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Download, Eye, Layers } from 'lucide-react';
+import { BookOpen, Eye, Layers } from 'lucide-react';
 import { getLawSummary } from '../data/lawSummaries';
 import { LegislationPdfItem } from '../data/legislationPdfs';
 import { SUBJECT_MAP } from '../data/subjects';
@@ -21,7 +21,7 @@ export const LawSummaryPanel: React.FC<LawSummaryPanelProps> = ({ pdf, onSwitchM
       <div className="px-4 py-3 border-b border-sky-200 dark:border-sky-900/70 bg-[#F0F7FF] dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
         <div className="min-w-0 space-y-0.5">
           <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
-            {subject.name} · {pdf.kind} · Sınav Özeti
+            {subject.name} · {pdf.kind} · Sınav İpucu
           </p>
           <h2 className="font-display text-base sm:text-lg font-bold text-[#0F2942] dark:text-sky-200 truncate">
             {pdf.code === 'TEORİ' ? pdf.title : `${pdf.code} — ${pdf.title}`}
@@ -40,24 +40,14 @@ export const LawSummaryPanel: React.FC<LawSummaryPanelProps> = ({ pdf, onSwitchM
             </button>
           )}
           {pdf.hasPdf !== false && (
-            <>
-              <button
-                type="button"
-                onClick={() => onSwitchMode('pdf')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 cursor-pointer"
-              >
-                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>PDF Oku</span>
-              </button>
-              <a
-                href={pdf.path}
-                download={`${pdf.code}-${pdf.title}.pdf`}
-                aria-label={`${pdf.code} PDF İndir`}
-                className="inline-flex items-center justify-center p-1.5 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[#0F2942] dark:text-sky-200 rounded-lg hover:bg-sky-50 dark:hover:bg-slate-700"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </>
+            <button
+              type="button"
+              onClick={() => onSwitchMode('pdf')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>PDF Oku</span>
+            </button>
           )}
         </div>
       </div>
@@ -87,7 +77,7 @@ export const LawSummaryPanel: React.FC<LawSummaryPanelProps> = ({ pdf, onSwitchM
         <div className="space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] dark:text-sky-300">
             <BookOpen className="w-4 h-4 text-sky-700 dark:text-sky-400" aria-hidden="true" />
-            <span>Detaylı Sınav Özeti ({detail.detailedPoints.length} Bölüm)</span>
+            <span>Detaylı Sınav İpuçları ({detail.detailedPoints.length} Bölüm)</span>
           </div>
 
           <ul className="space-y-1.5">

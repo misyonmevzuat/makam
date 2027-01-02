@@ -22,7 +22,7 @@ interface ProSubscriptionModalProps {
 const PRO_BENEFITS = [
   '20 Özgün Tam Kaymakamlık Denemesi (Deneme 2–20 · 120 Soru)',
   'Tüm kanunlar, iktisat ve GYGK derslerindeki tüm test paketleri (Test 02 ve devamı)',
-  'Güncel 2027 mevzuat özetleri, PDF kanun kitaplığı ve soru-cevap kartları',
+  'Güncel 2027 mevzuat ipuçları, PDF kanun kitaplığı ve soru-cevap kartları',
   'Sınırsız Performans & Net Analizi ve Kişisel Yanlış Soru Defteri',
 ];
 

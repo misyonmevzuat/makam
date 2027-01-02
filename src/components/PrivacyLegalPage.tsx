@@ -12,7 +12,7 @@ const SECTIONS = [
     icon: ShieldCheck,
     title: 'Gizlilik Politikası ve Kişisel Verilerin İşlenmemesi',
     paragraphs: [
-      'Makama Doğru, kullanıcılarından zorunlu üyelik oluşturmasını veya kimlik numarası paylaşmasını talep etmez. Platform üzerindeki ders özetleri, soru havuzu ve analiz araçları doğrudan tarayıcı üzerinden çalışır.',
+      'Makama Doğru, kullanıcılarından zorunlu üyelik oluşturmasını veya kimlik numarası paylaşmasını talep etmez. Platform üzerindeki ders ipuçları, soru havuzu ve analiz araçları doğrudan tarayıcı üzerinden çalışır.',
       'Bize Ulaşın veya Hatalı Soru Bildir formları üzerinden gönderilen mesajlar yalnızca talebinizi iletmek amacıyla e-posta bildirimi olarak işlenir ve kendi cihazınızdaki kayıt defterinde saklanır; üçüncü taraf reklam ağlarıyla paylaşılmaz.',
     ],
   },
@@ -30,7 +30,7 @@ const SECTIONS = [
     icon: Scale,
     title: 'Yasal Uyarı ve Eğitim Amaçlı Kullanım Sınırı',
     paragraphs: [
-      'Platformdaki konu özetleri, karşılaştırmalı tablolar ve test soruları Kaymakamlık Sınavı hazırlık sürecine akademik destek sunmak amacıyla derlenmiştir. İçerikler resmî kurum görüşü, idari yorum veya hukuki danışmanlık niteliği taşımaz.',
+      'Platformdaki konu ipuçları, karşılaştırmalı tablolar ve test soruları Kaymakamlık Sınavı hazırlık sürecine akademik destek sunmak amacıyla derlenmiştir. İçerikler resmî kurum görüşü, idari yorum veya hukuki danışmanlık niteliği taşımaz.',
       'Kanunlar, Cumhurbaşkanlığı Kararnameleri ve TBMM İçtüzüğü hükümlerinde zaman içinde Resmî Gazete ile yürürlüğe giren değişiklikler olabileceği için bağlayıcı mevzuat metinlerinde her zaman T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi ve Resmî Gazete esas alınmalıdır.',
     ],
   },
@@ -39,7 +39,7 @@ const SECTIONS = [
     icon: BookOpen,
     title: 'Fikri Mülkiyet ve Kaynakça İlkeleri',
     paragraphs: [
-      'Anayasa, kanun, kanun hükmünde kararname ve Cumhurbaşkanlığı Kararnamelerinin resmî metinleri kamuya açık mevzuat kaynağıdır. Platformda yer alan özgün soru kurguları, maddesel açıklamalar, ders özetleri ve arayüz tasarımı ise eğitim amaçlı derlenmiştir; ticari amaçla izinsiz çoğaltılamaz.',
+      'Anayasa, kanun, kanun hükmünde kararname ve Cumhurbaşkanlığı Kararnamelerinin resmî metinleri kamuya açık mevzuat kaynağıdır. Platformda yer alan özgün soru kurguları, maddesel açıklamalar, ders ipuçları ve arayüz tasarımı ise eğitim amaçlı derlenmiştir; ticari amaçla izinsiz çoğaltılamaz.',
       'Herhangi bir soruda mevzuat güncellemesi, yazım hatası veya cevap anahtarı uyumsuzluğu tespit etmeniz durumunda Hatalı Soru Bildir sayfası üzerinden kayıt oluşturabilirsiniz.',
     ],
   },

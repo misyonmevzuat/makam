@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Download, Eye, FileText, Layers, Play } from 'lucide-react';
+import { BookOpen, Eye, FileText, Layers, Play } from 'lucide-react';
 import { getLawSummary } from '../data/lawSummaries';
 import { LegislationPdfItem } from '../data/legislationPdfs';
 import {
@@ -217,7 +217,7 @@ export const LawCard: React.FC<LawCardProps> = ({
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>
-            Detaylı Özeti Oku ({lawDetail.detailedPoints.length} Bölüm)
+            İpuçlarını Oku ({lawDetail.detailedPoints.length} Bölüm)
           </span>
         </button>
 
@@ -235,7 +235,7 @@ export const LawCard: React.FC<LawCardProps> = ({
             <span>
               {cardsCount > 0
                 ? `Kartlar (${cardsCount})`
-                : `Özet (${lawDetail.detailedPoints.length})`}
+                : `İpucu (${lawDetail.detailedPoints.length})`}
             </span>
           </button>
 
@@ -269,26 +269,14 @@ export const LawCard: React.FC<LawCardProps> = ({
         </div>
 
         {pdf.hasPdf !== false && (
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => onSelectMode(pdf, 'pdf')}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer"
-            >
-              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>PDF Oku</span>
-            </button>
-
-            <a
-              href={pdf.path}
-              download={`${pdf.code}-${pdf.title}.pdf`}
-              aria-label={`${pdf.code} PDF İndir`}
-              title="PDF İndir"
-              className="inline-flex items-center justify-center p-2 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-700 text-[#0F2942] dark:text-sky-200 rounded-lg transition-colors shrink-0"
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={() => onSelectMode(pdf, 'pdf')}
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F2942] dark:bg-sky-700 hover:bg-[#173B5E] dark:hover:bg-sky-600 rounded-lg transition-colors cursor-pointer"
+          >
+            <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>PDF Oku</span>
+          </button>
         )}
       </div>
     </article>

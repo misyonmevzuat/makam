@@ -3,7 +3,6 @@ import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import {
-  Download,
   Loader2,
   Maximize2,
   Minimize2,
@@ -182,7 +181,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
   const [defaultAspectRatio, setDefaultAspectRatio] = useState(1.414);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -211,7 +209,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
   useEffect(() => {
     let cancelled = false;
     let activeTask: PDFDocumentLoadingTask | null = null;
-    let createdBlobUrl: string | null = null;
 
     setIsLoading(true);
     setErrorMsg(null);
@@ -231,10 +228,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
         }
         const buffer = await res.arrayBuffer();
         if (cancelled) return;
-
-        const blob = new Blob([buffer], { type: 'application/pdf' });
-        createdBlobUrl = URL.createObjectURL(blob);
-        setBlobUrl(createdBlobUrl);
 
         const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer) });
         activeTask = loadingTask;
@@ -270,10 +263,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
       if (activeTask) {
         activeTask.destroy().catch(() => undefined);
       }
-      if (createdBlobUrl) {
-        URL.revokeObjectURL(createdBlobUrl);
-      }
-      setBlobUrl(null);
     };
   }, [pdf.path]);
 
@@ -363,10 +352,12 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
 
   return (
     <div
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
       className={
         isExpanded
-          ? 'fixed inset-3 z-50 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden'
-          : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col'
+          ? 'fixed inset-3 z-50 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden select-none'
+          : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col select-none'
       }
     >
       {/* Clean Minimal Header */}
@@ -389,17 +380,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
             )}
             <span className="hidden sm:inline">{isExpanded ? 'Küçült' : 'Genişlet'}</span>
           </button>
-
-          <a
-            href={blobUrl ?? pdf.path}
-            download={`${pdf.code}-${pdf.title}.pdf`}
-            aria-label="PDF İndir"
-            title="PDF İndir"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg hover:bg-[#173B5E] dark:hover:bg-sky-600 transition-colors whitespace-nowrap"
-          >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">İndir</span>
-          </a>
 
           {onClose && (
             <button
@@ -494,16 +474,11 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
         )}
 
         {errorMsg && !isLoading && (
-          <div className="h-full flex flex-col items-center justify-center gap-3 text-center p-6">
+          <div className="h-full flex flex-col items-center justify-center gap-2 text-center p-6">
             <p className="text-sm font-medium text-rose-700 dark:text-rose-400">{errorMsg}</p>
-            <a
-              href={pdf.path}
-              download={`${pdf.code}-${pdf.title}.pdf`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0F2942] dark:bg-sky-700 rounded-lg"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>PDF Dosyasını İndir</span>
-            </a>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Lütfen internet bağlantınızı kontrol edip belgeyi yeniden açın.
+            </p>
           </div>
         )}
 
